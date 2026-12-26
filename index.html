@@ -2191,6 +2191,54 @@ document.querySelectorAll('[data-carro]').forEach(function(c){
   if(document.readyState === "complete") iniciar(); else window.addEventListener("load", iniciar);
 })();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"fc4b7945084546f3a45b450cf4a3065a","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script
+  type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"fc4b7945084546f3a45b450cf4a3065a","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>
+/* Salva e repassa UTMs e parâmetros de rastreamento para a Cakto */
+(function(){
+  try {
+    var params = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','src','sck','gclid'];
+    var urlParams = new URLSearchParams(window.location.search);
+    var saved = {};
+
+    try { saved = JSON.parse(localStorage.getItem('pm_utm') || '{}'); } catch(e) {}
+
+    // Salva novos parâmetros vindos da URL
+    params.forEach(function(key){
+      var val = urlParams.get(key);
+      if (val) saved[key] = val;
+    });
+
+    try { localStorage.setItem('pm_utm', JSON.stringify(saved)); } catch(e) {}
+
+    function aplicarUtms(linkEl){
+      if (!linkEl || !linkEl.href || linkEl.href.indexOf('pay.cakto.com.br') === -1) return;
+      try {
+        var u = new URL(linkEl.href);
+        Object.keys(saved).forEach(function(key){
+          if (saved[key] && !u.searchParams.get(key)) {
+            u.searchParams.set(key, saved[key]);
+          }
+        });
+        // Se não tiver sck, tenta usar o sid do funil
+        if (!u.searchParams.get('sck')) {
+          var sid = sessionStorage.getItem('pm_sid');
+          if (sid) u.searchParams.set('sck', sid);
+        }
+        linkEl.href = u.toString();
+      } catch(e) {}
+    }
+
+    // Aplica em todos os links já presentes na página
+    document.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach(aplicarUtms);
+
+    // Garante aplicação na hora do clique (mesmo em links dentro da roleta/modal)
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href*="pay.cakto.com.br"]');
+      if (a) aplicarUtms(a);
+    }, true);
+  } catch(e) {}
+})();
+</script>
 </body>
 </html>
