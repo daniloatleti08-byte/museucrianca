@@ -384,6 +384,26 @@
     cursor:zoom-in;
     background:#fff;
   }
+  .dupla .recorte-pb{
+    position:relative;
+    aspect-ratio:3/4;
+    overflow:hidden;
+    border-radius:10px;
+    border:1.5px solid var(--borda);
+    background:#fff;
+  }
+  .dupla .recorte-pb img{
+    position:absolute;
+    max-width:none;
+    width:225.15%;
+    height:auto;
+    left:-5.03%;
+    top:-9.48%;
+    aspect-ratio:auto;
+    border:0;
+    border-radius:0;
+    object-fit:fill;
+  }
   .dupla i{font-style:normal;text-align:center;color:var(--amarelo);font-size:19px;font-weight:900}
   .dupla span{
     display:block;
@@ -1002,7 +1022,7 @@
   .m100-qtd{font-size:13px;font-weight:800;color:var(--cinza);margin-bottom:8px;text-align:center}
   .g3c{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px}
   .g3c figure{margin:0}
-  .g3c img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:1px solid var(--borda);background:#fff}
+  .g3c img{width:100%;aspect-ratio:538/380;object-fit:cover;border-radius:8px;border:1px solid var(--borda);background:#fff}
   .g3c figcaption{font-size:12px;line-height:1.25;text-align:center;margin-top:4px;color:var(--branco);font-weight:700}
   .g3c figcaption small{display:block;font-weight:600;color:var(--amarelo);font-size:11px;margin-top:1px}
   .m100-pe{padding:10px 14px 14px;border-top:1px solid var(--borda);background:var(--fundo-alt)}
@@ -1086,7 +1106,7 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
     <p class="lead">É tipo um livro de colorir, só que muito melhor: cada número mostra a cor certa e do lado vem a história real do artista.</p>
 
     <div class="poster">
-      <img src="img/hero-kit.jpg" alt="Folhas de colorir de obras famosas com lápis de cor sobre mesa escura" fetchpriority="high">
+      <img src="img/poster-topo.jpg" alt="100 Obras-Primas: fichas para colorir e imprimir com +7 bônus grátis, de 4 a 10 anos" fetchpriority="high">
     </div>
 
     <ul class="lista-ok">
@@ -1142,59 +1162,50 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
     <p class="titulo-sub">Você recebe o desenho em branco com números. Do lado vem o quadro original, as cores sugeridas e a história.</p>
 
     <figure class="foto-destaque" style="margin-left:0;margin-right:0">
-      <img src="img/livro-aberto.jpg" alt="Página aberta mostrando Noite Estrelada numerada de 1 a 6 e o quadro original com cores sugeridas" loading="lazy">
+      <img src="img/01-noite-estrelada.jpg" alt="Página aberta mostrando A Noite Estrelada numerada de 1 a 8 e o quadro original com cores sugeridas" loading="lazy">
       <figcaption>Esquerda: <span>desenho numerado</span> · Direita: quadro original, cores e história</figcaption>
     </figure>
 
     <p class="dica-zoom">👆 Toque em qualquer obra para dar zoom</p>
     <div class="esteira"><div class="trilho">
-      <img loading="lazy" src="img/trilho/02-mona-lisa.jpg" data-grande="img/paginas/02-mona-lisa.jpg" alt="Mona Lisa">
-      <img loading="lazy" src="img/trilho/01-noite-estrelada.jpg" data-grande="img/paginas/01-noite-estrelada.jpg" alt="A Noite Estrelada">
-      <img loading="lazy" src="img/trilho/04-girassois.jpg" data-grande="img/paginas/04-girassois.jpg" alt="Os Girassóis">
-      <img loading="lazy" src="img/trilho/06-caipira-picando-fumo.jpg" data-grande="img/paginas/06-caipira-picando-fumo.jpg" alt="Caipira Picando Fumo">
-      <img loading="lazy" src="img/trilho/03-grande-onda.jpg" data-grande="img/paginas/03-grande-onda.jpg" alt="A Grande Onda">
-      <img loading="lazy" src="img/trilho/07-frutas-do-brasil.jpg" data-grande="img/paginas/07-frutas-do-brasil.jpg" alt="Frutas de Eckhout">
-      <img loading="lazy" src="img/trilho/09-independencia-ou-morte.jpg" data-grande="img/paginas/09-independencia-ou-morte.jpg" alt="Independência ou Morte">
-      <img loading="lazy" src="img/trilho/05-ponte-japonesa.jpg" data-grande="img/paginas/05-ponte-japonesa.jpg" alt="A Ponte Japonesa">
-      <img loading="lazy" src="img/trilho/10-floresta-virgem.jpg" data-grande="img/paginas/10-floresta-virgem.jpg" alt="Floresta Virgem">
-      <img loading="lazy" src="img/trilho/08-paisagem-de-pernambuco.jpg" data-grande="img/paginas/08-paisagem-de-pernambuco.jpg" alt="Paisagem de Pernambuco">
+      <img loading="lazy" src="img/02-mona-lisa.jpg" data-grande="img/02-mona-lisa.jpg" alt="Mona Lisa">
+      <img loading="lazy" src="img/01-noite-estrelada.jpg" data-grande="img/01-noite-estrelada.jpg" alt="A Noite Estrelada">
+      <img loading="lazy" src="img/04-girassois.jpg" data-grande="img/04-girassois.jpg" alt="Os Girassóis">
+      <img loading="lazy" src="img/06-caipira-picando-fumo.jpg" data-grande="img/06-caipira-picando-fumo.jpg" alt="Caipira Picando Fumo">
+      <img loading="lazy" src="img/03-grande-onda.jpg" data-grande="img/03-grande-onda.jpg" alt="A Grande Onda">
+      <img loading="lazy" src="img/07-frutas-do-brasil.jpg" data-grande="img/07-frutas-do-brasil.jpg" alt="Frutas de Eckhout">
+      <img loading="lazy" src="img/09-independencia-ou-morte.jpg" data-grande="img/09-independencia-ou-morte.jpg" alt="Independência ou Morte">
+      <img loading="lazy" src="img/05-ponte-japonesa.jpg" data-grande="img/05-ponte-japonesa.jpg" alt="A Ponte Japonesa">
+      <img loading="lazy" src="img/10-floresta-virgem.jpg" data-grande="img/10-floresta-virgem.jpg" alt="Floresta Virgem">
+      <img loading="lazy" src="img/08-paisagem-de-pernambuco.jpg" data-grande="img/08-paisagem-de-pernambuco.jpg" alt="Paisagem de Pernambuco">
     </div></div>
 
     <div class="pares-tit">Antes e depois de pintar:</div>
     <div class="pares">
       <figure class="par">
-        <figcaption><b>A Noite Estrelada</b><small>Vincent van Gogh</small></figcaption>
+        <figcaption><b>A Grande Onda de Kanagawa</b><small>Katsushika Hokusai</small></figcaption>
         <div class="dupla">
-          <div><img src="img/noite-estrelada-pb.jpg" alt="A Noite Estrelada para colorir" loading="lazy"><span>Você imprime</span></div>
+          <div><div class="recorte-pb"><img src="img/03-grande-onda.jpg" data-grande="img/03-grande-onda.jpg" alt="A Grande Onda para colorir" loading="lazy"></div><span>Você imprime</span></div>
           <i>➜</i>
-          <div><img src="img/pb/g/01-noite-estrelada.jpg" alt="A Noite Estrelada pintada" loading="lazy"><span class="ok">Ele pinta</span></div>
+          <div><img src="img/03-grande-onda-gabarito.jpg" alt="A Grande Onda pintada" loading="lazy"><span class="ok">Ele pinta</span></div>
         </div>
       </figure>
 
       <figure class="par">
-        <figcaption><b>Mona Lisa</b><small>Leonardo da Vinci</small></figcaption>
+        <figcaption><b>Caipira Picando Fumo</b><small>Almeida Júnior</small></figcaption>
         <div class="dupla">
-          <div><img src="img/pb/d/02-mona-lisa.jpg" alt="Mona Lisa para colorir" loading="lazy"><span>Você imprime</span></div>
+          <div><div class="recorte-pb"><img src="img/06-caipira-picando-fumo.jpg" data-grande="img/06-caipira-picando-fumo.jpg" alt="Caipira Picando Fumo para colorir" loading="lazy"></div><span>Você imprime</span></div>
           <i>➜</i>
-          <div><img src="img/pb/g/02-mona-lisa.jpg" alt="Mona Lisa pintada" loading="lazy"><span class="ok">Ele pinta</span></div>
+          <div><img src="img/06-caipira-picando-fumo-gabarito.jpg" alt="Caipira Picando Fumo pintada" loading="lazy"><span class="ok">Ele pinta</span></div>
         </div>
       </figure>
 
       <figure class="par">
-        <figcaption><b>A Vaca Amarela</b><small>Franz Marc</small></figcaption>
+        <figcaption><b>Abacaxi, Melancias e Outras Frutas</b><small>Albert Eckhout</small></figcaption>
         <div class="dupla">
-          <div><img src="img/pb/d/61-vaca-amarela.jpg" alt="A Vaca Amarela para colorir" loading="lazy"><span>Você imprime</span></div>
+          <div><div class="recorte-pb"><img src="img/07-frutas-do-brasil.jpg" data-grande="img/07-frutas-do-brasil.jpg" alt="Abacaxi, Melancias e Outras Frutas para colorir" loading="lazy"></div><span>Você imprime</span></div>
           <i>➜</i>
-          <div><img src="img/pb/g/61-vaca-amarela.jpg" alt="A Vaca Amarela pintada" loading="lazy"><span class="ok">Ele pinta</span></div>
-        </div>
-      </figure>
-
-      <figure class="par">
-        <figcaption><b>Independência ou Morte!</b><small>Pedro Américo</small></figcaption>
-        <div class="dupla">
-          <div><img src="img/pb/d/09-independencia-ou-morte.jpg" alt="Independência ou Morte para colorir" loading="lazy"><span>Você imprime</span></div>
-          <i>➜</i>
-          <div><img src="img/pb/g/09-independencia-ou-morte.jpg" alt="Independência ou Morte pintada" loading="lazy"><span class="ok">Ele pinta</span></div>
+          <div><img src="img/07-frutas-do-brasil-gabarito.jpg" alt="Abacaxi, Melancias e Outras Frutas pintada" loading="lazy"><span class="ok">Ele pinta</span></div>
         </div>
       </figure>
     </div>
@@ -1299,7 +1310,7 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
     <p class="aviso-so-completo">⚠️ Não vêm no plano Básico (R$ 37). São liberados só no <b>Completo (R$ 67)</b>.</p>
 
     <figure class="foto-destaque" style="margin-left:0;margin-right:0">
-      <img src="img/bonus-kit.jpg" alt="Kit completo com folhas para colorir, boina azul de papel, medalhas e quebra-cabeça da Noite Estrelada" loading="lazy">
+      <img src="img/poster-a04-7bonus.jpg" alt="Poster dos 7 bônus inclusos no Museu Completo para imprimir em casa" loading="lazy">
       <figcaption>Boina, medalhas, quebra-cabeça e fichas <span>tudo para imprimir em casa</span></figcaption>
     </figure>
 
@@ -1445,7 +1456,7 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
         <div class="sub-c">Só R$ 30 a mais que o Básico — e leva os 11 extras!</div>
 
         <div class="box-capa">
-          <img src="img/bonus-kit.jpg" alt="Museu Completo: 100 obras-primas + 7 bônus" loading="lazy">
+          <img src="img/poster-a04-7bonus.jpg" alt="Museu Completo: 100 obras-primas + 7 bônus" loading="lazy">
           <b>100 obras-primas para colorir</b>
           <span>+ os 7 bônus extras já inclusos</span>
         </div>
@@ -1635,7 +1646,7 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
     <span class="rl-k" style="background:var(--verde-esc)">VOCÊ GANHOU O MAIOR PRÊMIO!</span>
     <h2>Museu Completo por R$ 47</h2>
     <p class="rl-sub">São só <b>R$ 10 a mais</b> que o Básico, e você leva TUDO:</p>
-    <img class="rl-capa" src="img/bonus-kit.jpg" alt="Museu Completo: 100 obras + 7 bônus" loading="lazy">
+    <img class="rl-capa" src="img/poster-a04-7bonus.jpg" alt="Museu Completo: 100 obras + 7 bônus" loading="lazy">
     <ul class="rl-leva">
       <li>✅ As 100 obras-primas + histórias</li>
       <li>✅ Todos os 7 bônus extras</li>
@@ -1865,7 +1876,7 @@ document.querySelectorAll('[data-carro]').forEach(function(c){
     });
     qtd.textContent = lista.length === 1 ? 'Mostrando 1 obra' : 'Mostrando ' + lista.length + ' obras';
     grade.innerHTML = lista.map(function(o){
-      return '<figure><img src="img/pb/d/' + o[0] + '.jpg" alt="' + o[1] + ', ' + o[2] + '" loading="lazy"><figcaption>' + o[1] + '<small>' + o[2] + '</small></figcaption></figure>';
+      return '<figure><img src="img/' + o[0] + '.jpg" alt="' + o[1] + ', ' + o[2] + '" loading="lazy"><figcaption>' + o[1] + '<small>' + o[2] + '</small></figcaption></figure>';
     }).join('');
   }
   function abre(){
