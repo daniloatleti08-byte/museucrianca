@@ -233,25 +233,6 @@
     background:var(--card-esc);
   }
   .poster img{width:100%;height:auto}
-  .video-shorts-wrap{
-    position:relative;
-    width:100%;
-    max-width:340px;
-    margin:0 auto;
-    aspect-ratio:9/16;
-    border-radius:16px;
-    overflow:hidden;
-    border:2px solid var(--amarelo);
-    background:#000;
-    box-shadow:0 12px 28px rgba(0,0,0,.5);
-  }
-  .video-shorts-wrap iframe{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    border:0;
-  }
   .lista-ok{
     list-style:none;
     padding:14px 14px;
@@ -529,25 +510,10 @@
     position:relative;
     border-radius:12px;
     overflow:hidden;
-    background:#7f1d1d;
-    aspect-ratio:540/672;
-    cursor:pointer;
-  }
-  .v-anna video,.v-anna img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:0}
-  .v-anna button{
-    position:absolute;
-    left:50%;
-    top:12px;
-    transform:translateX(-50%);
-    border:0;
-    border-radius:99px;
-    background:rgba(12,20,40,.92);
-    color:var(--amarelo);
-    border:1.5px solid var(--amarelo);
-    font:800 14.5px/1 'Nunito',sans-serif;
-    padding:11px 16px;
-    white-space:nowrap;
-    cursor:pointer;
+    background:#000;
+    aspect-ratio:9/16;
+    max-width:340px;
+    margin:0 auto;
   }
 
   .depos-prints{display:grid;gap:10px;margin-top:16px}
@@ -1124,14 +1090,8 @@ fbq('init','1428548336100912',pmx?{external_id:pmx}:{});fbq('track','PageView');
     <h1>Seu filho pinta <span>100 quadros famosos</span> pelos números e aprende a <strong>história de cada um</strong></h1>
     <p class="lead">É tipo um livro de colorir, só que muito melhor: cada número mostra a cor certa e do lado vem a história real do artista.</p>
 
-    <div class="video-shorts-wrap">
-      <iframe
-        src="https://www.youtube.com/embed/xB116k9PshM?rel=0&modestbranding=1&playsinline=1"
-        title="Vídeo Museu Criança"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen
-        loading="lazy">
-      </iframe>
+    <div class="poster">
+      <img src="img/poster-topo.jpg" alt="100 Obras-Primas: fichas para colorir e imprimir com +7 bônus grátis, de 4 a 10 anos" fetchpriority="high">
     </div>
 
     <ul class="lista-ok">
@@ -1284,10 +1244,15 @@ fbq('init','1428548336100912',pmx?{external_id:pmx}:{});fbq('track','PageView');
 
     <div class="depo-card">
       <p class="aspas">“Parece só uma brincadeira de colorir, mas vai muito além disso.”</p>
-      <div class="v-anna" id="v-anna">
-        <img src="img/depo-anna.webp" alt="Pasta vermelha escrita à mão Museu Criança" loading="lazy" width="540" height="672">
-        <video playsinline muted preload="none" width="540" height="672" data-src="img/depo-anna.mp4" aria-label="Vídeo da criança mostrando as obras que pintou"></video>
-        <button type="button">🔊 Toque para ouvir</button>
+      <div class="v-anna">
+        <iframe
+          src="https://www.youtube.com/embed/xB116k9PshM?rel=0&modestbranding=1&playsinline=1"
+          title="Vídeo da Anna mostrando as obras que pintou"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          loading="lazy"
+          style="position:absolute;inset:0;width:100%;height:100%;border:0;">
+        </iframe>
       </div>
       <div class="texto">
         <p>“Temos conversado sobre os artistas e isso despertou o interesse das crianças, aguçando o olhar para a Arte.”</p>
@@ -1933,7 +1898,7 @@ document.querySelectorAll('[data-carro]').forEach(function(c){
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && modal.classList.contains('on')) fecha(); });
 })();
 
-/* Vídeo da Anna (autoplay mudo na tela + toque para ouvir) */
+/* Vídeo da Anna (mantido caso volte a usar id="v-anna" com <video>) */
 (function(){
   var c = document.getElementById('v-anna'); if(!c) return;
   var v = c.querySelector('video'), b = c.querySelector('button'), som = false, parou = false, cn = navigator.connection;
@@ -1956,19 +1921,47 @@ document.querySelectorAll('[data-carro]').forEach(function(c){
   }, { threshold: [0, 0.4] }).observe(c);
 })();
 
-/* Salva e repassa UTMs para todos os checkouts Cakto */
-(function(){try{
-  var q = new URLSearchParams(location.search),
-      k = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','src','sck'], g = {};
-  try{ g = JSON.parse(localStorage.getItem('pm_utm') || '{}'); }catch(e){}
-  k.forEach(function(n){ if(q.get(n)) g[n] = q.get(n); });
-  try{ localStorage.setItem('pm_utm', JSON.stringify(g)); }catch(e){}
-  document.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach(function(a){
-    var u = new URL(a.href);
-    Object.keys(g).forEach(function(n){ if(!u.searchParams.get(n)) u.searchParams.set(n, g[n]); });
-    a.href = u.toString();
-  });
-}catch(e){}})();
+/* Salva e repassa UTMs e parâmetros de rastreamento para a Cakto */
+(function(){
+  try {
+    var params = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','src','sck','gclid'];
+    var urlParams = new URLSearchParams(window.location.search);
+    var saved = {};
+
+    try { saved = JSON.parse(localStorage.getItem('pm_utm') || '{}'); } catch(e) {}
+
+    params.forEach(function(key){
+      var val = urlParams.get(key);
+      if (val) saved[key] = val;
+    });
+
+    try { localStorage.setItem('pm_utm', JSON.stringify(saved)); } catch(e) {}
+
+    function aplicarUtms(linkEl){
+      if (!linkEl || !linkEl.href || linkEl.href.indexOf('pay.cakto.com.br') === -1) return;
+      try {
+        var u = new URL(linkEl.href);
+        Object.keys(saved).forEach(function(key){
+          if (saved[key] && !u.searchParams.get(key)) {
+            u.searchParams.set(key, saved[key]);
+          }
+        });
+        if (!u.searchParams.get('sck')) {
+          var sid = sessionStorage.getItem('pm_sid');
+          if (sid) u.searchParams.set('sck', sid);
+        }
+        linkEl.href = u.toString();
+      } catch(e) {}
+    }
+
+    document.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach(aplicarUtms);
+
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href*="pay.cakto.com.br"]');
+      if (a) aplicarUtms(a);
+    }, true);
+  } catch(e) {}
+})();
 
 /* Eventos do Pixel da Meta */
 (function(){
@@ -2191,54 +2184,6 @@ document.querySelectorAll('[data-carro]').forEach(function(c){
   if(document.readyState === "complete") iniciar(); else window.addEventListener("load", iniciar);
 })();
 </script>
-<script
-  type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"fc4b7945084546f3a45b450cf4a3065a","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script>
-/* Salva e repassa UTMs e parâmetros de rastreamento para a Cakto */
-(function(){
-  try {
-    var params = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','src','sck','gclid'];
-    var urlParams = new URLSearchParams(window.location.search);
-    var saved = {};
-
-    try { saved = JSON.parse(localStorage.getItem('pm_utm') || '{}'); } catch(e) {}
-
-    // Salva novos parâmetros vindos da URL
-    params.forEach(function(key){
-      var val = urlParams.get(key);
-      if (val) saved[key] = val;
-    });
-
-    try { localStorage.setItem('pm_utm', JSON.stringify(saved)); } catch(e) {}
-
-    function aplicarUtms(linkEl){
-      if (!linkEl || !linkEl.href || linkEl.href.indexOf('pay.cakto.com.br') === -1) return;
-      try {
-        var u = new URL(linkEl.href);
-        Object.keys(saved).forEach(function(key){
-          if (saved[key] && !u.searchParams.get(key)) {
-            u.searchParams.set(key, saved[key]);
-          }
-        });
-        // Se não tiver sck, tenta usar o sid do funil
-        if (!u.searchParams.get('sck')) {
-          var sid = sessionStorage.getItem('pm_sid');
-          if (sid) u.searchParams.set('sck', sid);
-        }
-        linkEl.href = u.toString();
-      } catch(e) {}
-    }
-
-    // Aplica em todos os links já presentes na página
-    document.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach(aplicarUtms);
-
-    // Garante aplicação na hora do clique (mesmo em links dentro da roleta/modal)
-    document.addEventListener('click', function(e){
-      var a = e.target.closest && e.target.closest('a[href*="pay.cakto.com.br"]');
-      if (a) aplicarUtms(a);
-    }, true);
-  } catch(e) {}
-})();
-</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"fc4b7945084546f3a45b450cf4a3065a","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
