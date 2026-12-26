@@ -233,6 +233,25 @@
     background:var(--card-esc);
   }
   .poster img{width:100%;height:auto}
+  .video-shorts-wrap{
+    position:relative;
+    width:100%;
+    max-width:340px;
+    margin:0 auto;
+    aspect-ratio:9/16;
+    border-radius:16px;
+    overflow:hidden;
+    border:2px solid var(--amarelo);
+    background:#000;
+    box-shadow:0 12px 28px rgba(0,0,0,.5);
+  }
+  .video-shorts-wrap iframe{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border:0;
+  }
   .lista-ok{
     list-style:none;
     padding:14px 14px;
@@ -1087,7 +1106,7 @@
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 var pmx;try{pmx=localStorage.getItem('pm_xid');if(!pmx){pmx=(Date.now().toString(36)+Math.random().toString(36).slice(2,10));localStorage.setItem('pm_xid',pmx)}}catch(e){}
-fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
+fbq('init','1428548336100912',pmx?{external_id:pmx}:{});fbq('track','PageView');
 </script>
 </head>
 <body>
@@ -1105,8 +1124,14 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
     <h1>Seu filho pinta <span>100 quadros famosos</span> pelos números e aprende a <strong>história de cada um</strong></h1>
     <p class="lead">É tipo um livro de colorir, só que muito melhor: cada número mostra a cor certa e do lado vem a história real do artista.</p>
 
-    <div class="poster">
-      <img src="img/poster-topo.jpg" alt="100 Obras-Primas: fichas para colorir e imprimir com +7 bônus grátis, de 4 a 10 anos" fetchpriority="high">
+    <div class="video-shorts-wrap">
+      <iframe
+        src="https://www.youtube.com/embed/xB116k9PshM?rel=0&modestbranding=1&playsinline=1"
+        title="Vídeo Museu Criança"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+        loading="lazy">
+      </iframe>
     </div>
 
     <ul class="lista-ok">
@@ -1444,7 +1469,7 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
           <div class="info">Pagamento único · Pix ou cartão</div>
         </div>
 
-        <a class="btn btn-sec" data-clique="caixa" data-valor="37" href="https://checkout.wiven.com.br/checkout/cmwv8qdfj016g01q3aaqp9p1m?offer=LYN9LJV">
+        <a class="btn btn-sec" data-clique="caixa" data-valor="37" href="https://pay.cakto.com.br/526qzfm">
           Escolher o Básico (R$ 37)
         </a>
       </div>
@@ -1514,7 +1539,7 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
           <div class="info">Pagamento único · Pix ou cartão · Oferta acaba em <b class="conta-h" style="color:var(--vermelho)">--:--:--</b></div>
         </div>
 
-        <a class="btn" data-clique="caixa67" data-valor="67" href="https://checkout.wiven.com.br/checkout/cmy28idnk027g01n2oxqvpugs?offer=YC2I6EX">
+        <a class="btn" data-clique="caixa67" data-valor="67" href="https://pay.cakto.com.br/ao39zah_1555836">
           Quero o Museu Completo (R$ 67) 👉
           <small>100 obras + 7 bônus + 4 extras VIP</small>
         </a>
@@ -1653,9 +1678,9 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
       <li>✅ Pinte Junto, Passaporte, Livro e Presente VIP</li>
     </ul>
     <div class="rl-preco"><s>De R$ 67</s> por <b>R$ 47</b> pagamento único</div>
-    <a class="rl-btn rl-ok" data-clique="roleta47" data-valor="47" href="https://checkout.wiven.com.br/checkout/cmy3ozcvcmefi01ojvd5ypbgo?offer=T77MF4V">Quero o Completo por R$ 47 🎁</a>
+    <a class="rl-btn rl-ok" data-clique="roleta47" data-valor="47" href="https://pay.cakto.com.br/34xm7nk">Quero o Completo por R$ 47 🎁</a>
     <div class="rl-mini">Pix ou cartão · PDF no e-mail na hora · garantia de 7 dias</div>
-    <a class="rl-nao" data-clique="roleta37" data-valor="37" href="https://checkout.wiven.com.br/checkout/cmwv8qdfj016g01q3aaqp9p1m?offer=LYN9LJV">Não, obrigado. Quero só o Básico de R$ 37</a>
+    <a class="rl-nao" data-clique="roleta37" data-valor="37" href="https://pay.cakto.com.br/526qzfm">Não, obrigado. Quero só o Básico de R$ 37</a>
   </div>
 </div>
 
@@ -1931,14 +1956,14 @@ document.querySelectorAll('[data-carro]').forEach(function(c){
   }, { threshold: [0, 0.4] }).observe(c);
 })();
 
-/* Salva e repassa UTMs para todos os checkouts Wiven */
+/* Salva e repassa UTMs para todos os checkouts Cakto */
 (function(){try{
   var q = new URLSearchParams(location.search),
       k = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','src','sck'], g = {};
   try{ g = JSON.parse(localStorage.getItem('pm_utm') || '{}'); }catch(e){}
   k.forEach(function(n){ if(q.get(n)) g[n] = q.get(n); });
   try{ localStorage.setItem('pm_utm', JSON.stringify(g)); }catch(e){}
-  document.querySelectorAll('a[href*="checkout.wiven.com.br"]').forEach(function(a){
+  document.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach(function(a){
     var u = new URL(a.href);
     Object.keys(g).forEach(function(n){ if(!u.searchParams.get(n)) u.searchParams.set(n, g[n]); });
     a.href = u.toString();
@@ -1952,7 +1977,7 @@ document.querySelectorAll('[data-carro]').forEach(function(c){
   setTimeout(v, 8000);
   addEventListener('scroll', function(){ if(scrollY > innerHeight * 1.5) v(); }, { passive: true });
   document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[href*="checkout.wiven.com.br"]');
+    var a = e.target.closest && e.target.closest('a[href*="pay.cakto.com.br"]');
     if(a && window.fbq) fbq('trackCustom','CliqueComprar',{value:+(a.getAttribute('data-valor') || 37),currency:'BRL'});
   }, true);
 })();
@@ -1996,7 +2021,7 @@ document.querySelectorAll('[data-carro]').forEach(function(c){
     if(p >= 0.9) manda('rolou90');
   }
   addEventListener('scroll', rolagem, { passive: true }); rolagem();
-  document.querySelectorAll('a[href*="checkout.wiven.com.br"]').forEach(function(a, i){
+  document.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach(function(a, i){
     try{ var u = new URL(a.href); u.searchParams.set('sck', sid); a.href = u.toString(); }catch(x){}
     a.addEventListener('click', function(){ manda('clicou', a.getAttribute('data-clique') || ('b' + i)); }, true);
   });
@@ -2102,7 +2127,7 @@ document.querySelectorAll('[data-carro]').forEach(function(c){
     }catch(x){}
   }
   document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[href*="checkout.wiven.com.br"]');
+    var a = e.target.closest && e.target.closest('a[href*="pay.cakto.com.br"]');
     if(a && a.getAttribute('data-nome') !== 'downsell') try{ ss.dw_foi = String(Date.now()); }catch(x){}
   }, true);
   var rodando = false;
