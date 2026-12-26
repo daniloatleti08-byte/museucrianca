@@ -12,21 +12,23 @@
 
 <style>
   :root{
-    --fundo-fora:#e9edf4;
-    --creme:#fdf6e7;
-    --creme-forte:#f7ebd0;
-    --marinho:#1b2e6b;
-    --marinho-esc:#12204d;
-    --tinta:#1e2638;
-    --cinza:#525d73;
-    --borda:#e8dcc2;
-    --amarelo:#f6c431;
-    --amarelo-esc:#c9980c;
-    --vermelho:#d93b35;
-    --verde:#1c9c46;
-    --verde-esc:#137332;
-    --verde-bg:#e9f8ee;
-    --azul-bg:#eef3ff;
+    --fundo-fora:#060914;
+    --fundo-pag:#0c1428;
+    --fundo-alt:#121d3a;
+    --card:#162447;
+    --card-esc:#0f1833;
+    --borda:#263a6e;
+    --branco:#ffffff;
+    --tinta:#f1f5f9;
+    --cinza:#cbd5e1;
+    --amarelo:#ffd23f;
+    --amarelo-esc:#c99608;
+    --vermelho:#ff5454;
+    --vermelho-esc:#c92d2d;
+    --verde:#20ad52;
+    --verde-esc:#127335;
+    --verde-claro:#5ee68a;
+    --verde-bg:#0d2d1d;
     --raio:18px;
   }
 
@@ -43,7 +45,7 @@
   img{max-width:100%;display:block}
   h1,h2,h3,h4{
     font-family:'Baloo 2',system-ui,sans-serif;
-    color:var(--marinho);
+    color:var(--branco);
     line-height:1.15;
     margin:0;
   }
@@ -58,23 +60,26 @@
   .pagina{
     max-width:480px;
     margin:0 auto;
-    background:#fff;
+    background:var(--fundo-pag);
     min-height:100vh;
-    box-shadow:0 0 32px rgba(27,46,107,.10);
+    box-shadow:0 0 40px rgba(0,0,0,.65);
     overflow-x:clip;
+    border-left:1px solid #1b284d;
+    border-right:1px solid #1b284d;
   }
 
   section{padding:32px 18px}
-  .bg-creme{background:var(--creme)}
-  .bg-azul{background:var(--azul-bg)}
+  .bg-alt{background:var(--fundo-alt)}
 
   .titulo{
     font-size:27px;
     font-weight:800;
     text-align:center;
     text-wrap:balance;
+    color:var(--branco);
   }
-  .titulo em{font-style:normal;color:var(--vermelho)}
+  .titulo em{font-style:normal;color:var(--amarelo)}
+  .titulo strong{color:var(--vermelho)}
   .titulo-sub{
     text-align:center;
     color:var(--cinza);
@@ -85,8 +90,9 @@
   .etiqueta-sec{
     display:table;
     margin:0 auto 10px;
-    background:var(--azul-bg);
-    color:var(--marinho);
+    background:rgba(255,210,63,.14);
+    border:1px solid rgba(255,210,63,.4);
+    color:var(--amarelo);
     font-weight:900;
     font-size:12px;
     letter-spacing:.08em;
@@ -94,18 +100,27 @@
     padding:5px 12px;
     border-radius:99px;
   }
-  .etiqueta-sec.vd{background:var(--verde-bg);color:var(--verde-esc)}
-  .etiqueta-sec.am{background:#fff0bd;color:#735000}
+  .etiqueta-sec.vm{
+    background:rgba(255,84,84,.16);
+    border-color:rgba(255,84,84,.45);
+    color:#ff8a8a;
+  }
+  .etiqueta-sec.vd{
+    background:rgba(94,230,138,.14);
+    border-color:rgba(94,230,138,.4);
+    color:var(--verde-claro);
+  }
 
   /* Barra de urgência no topo */
   .topo-barra{
-    background:var(--marinho);
-    color:#fff;
+    background:var(--vermelho-esc);
+    color:var(--branco);
     text-align:center;
-    padding:8px 10px;
+    padding:9px 10px;
     font-size:13.5px;
     font-weight:800;
     letter-spacing:.02em;
+    border-bottom:2px solid var(--amarelo);
   }
   .topo-barra b{
     color:var(--amarelo);
@@ -117,11 +132,13 @@
   /* Marca */
   .logo{
     text-align:center;
-    font:800 28px/1 'Baloo 2',sans-serif;
-    color:var(--marinho);
-    padding:14px 16px 4px;
+    font:800 30px/1 'Baloo 2',sans-serif;
+    color:var(--branco);
+    padding:16px 16px 4px;
+    letter-spacing:.01em;
   }
   .logo em{font-style:normal;color:var(--vermelho)}
+  .logo span{color:var(--amarelo)}
 
   /* Botões */
   .btn{
@@ -141,7 +158,7 @@
     padding:15px 14px;
     border-radius:16px;
     background:var(--verde);
-    color:#fff;
+    color:var(--branco);
     box-shadow:0 5px 0 var(--verde-esc);
     transition:transform .12s ease, box-shadow .12s ease;
   }
@@ -150,23 +167,23 @@
     font-family:'Nunito',sans-serif;
     font-size:13px;
     font-weight:700;
-    opacity:.96;
+    color:#eafff1;
     margin-top:3px;
   }
   .btn-sec{
-    background:#fff;
-    color:var(--marinho);
-    border:2px solid var(--marinho);
+    background:transparent;
+    color:var(--amarelo);
+    border:2px solid var(--amarelo);
     box-shadow:none;
     font-size:18px;
     padding:13px 12px;
   }
-  .btn-sec:active{transform:translateY(1px);background:var(--azul-bg);box-shadow:none}
+  .btn-sec:active{transform:translateY(1px);background:rgba(255,210,63,.12);box-shadow:none}
   .link-simples{
     display:block;
     text-align:center;
     margin:14px auto 0;
-    color:var(--marinho);
+    color:var(--amarelo);
     font-weight:800;
     font-size:15.5px;
     text-decoration:underline;
@@ -179,26 +196,28 @@
   }
 
   /* 1. Dobra principal */
-  .heroi{padding:10px 18px 26px;background:linear-gradient(180deg,#fff 0%,var(--creme) 100%)}
+  .heroi{padding:10px 18px 28px;background:linear-gradient(180deg,var(--fundo-pag) 0%,var(--fundo-alt) 100%)}
   .pill-idade{
     display:table;
     margin:0 auto 10px;
-    background:#fff3c4;
-    border:1.5px solid #ebca63;
-    color:#6b4b00;
+    background:rgba(255,210,63,.15);
+    border:1.5px solid var(--amarelo);
+    color:var(--amarelo);
     font-weight:800;
     font-size:12.5px;
     padding:4px 12px;
     border-radius:99px;
   }
   .heroi h1{
-    font-size:27px;
+    font-size:28px;
     font-weight:800;
     text-align:center;
     text-wrap:balance;
     margin:0 auto;
+    color:var(--branco);
   }
-  .heroi h1 span{color:var(--vermelho)}
+  .heroi h1 span{color:var(--amarelo)}
+  .heroi h1 strong{color:var(--vermelho)}
   .heroi .lead{
     text-align:center;
     font-size:16px;
@@ -209,20 +228,20 @@
   .poster{
     border-radius:16px;
     overflow:hidden;
-    box-shadow:0 8px 22px rgba(27,46,107,.16);
-    border:3px solid #fff;
-    background:#fff;
+    box-shadow:0 12px 28px rgba(0,0,0,.45);
+    border:2px solid var(--borda);
+    background:var(--card-esc);
   }
   .poster img{width:100%;height:auto}
   .lista-ok{
     list-style:none;
-    padding:12px 14px;
+    padding:14px 14px;
     margin:14px 0 16px;
-    background:#fff;
+    background:var(--card);
     border:1.5px solid var(--borda);
     border-radius:14px;
     display:grid;
-    gap:8px;
+    gap:9px;
   }
   .lista-ok li{
     display:flex;
@@ -230,7 +249,9 @@
     gap:9px;
     font-size:15.5px;
     line-height:1.35;
+    color:var(--tinta);
   }
+  .lista-ok li b{color:var(--branco)}
   .lista-ok li i{font-style:normal;flex:none;font-size:17px}
   .seguro{
     text-align:center;
@@ -253,15 +274,23 @@
     font-size:14.5px;
     line-height:1.35;
   }
-  .vs-col.nao{background:#f7f3f3;border:1.5px solid #e7d4d4;color:#5c4b4b}
-  .vs-col.sim{background:var(--verde-bg);border:2px solid #9ad9b0;color:#144424}
+  .vs-col.nao{
+    background:rgba(255,84,84,.09);
+    border:1.5px solid rgba(255,84,84,.4);
+    color:#ffd7d7;
+  }
+  .vs-col.sim{
+    background:var(--verde-bg);
+    border:2px solid var(--verde-claro);
+    color:var(--branco);
+  }
   .vs-col h3{
     font-size:16.5px;
     margin-bottom:8px;
     text-align:center;
   }
-  .vs-col.nao h3{color:#8f3734}
-  .vs-col.sim h3{color:var(--verde-esc)}
+  .vs-col.nao h3{color:#ff7e7e}
+  .vs-col.sim h3{color:var(--amarelo)}
   .vs-col ul{list-style:none;padding:0;margin:0;display:grid;gap:7px}
   .vs-col li{display:flex;gap:6px;align-items:flex-start;font-weight:700}
 
@@ -272,23 +301,42 @@
     margin-top:18px;
   }
   .quatro div{
-    background:var(--creme);
+    background:var(--card);
     border:1.5px solid var(--borda);
     border-radius:14px;
-    padding:12px 10px;
+    padding:13px 10px;
     text-align:center;
   }
   .quatro i{font-style:normal;font-size:26px;display:block;margin-bottom:4px}
-  .quatro b{display:block;font:800 16px/1.15 'Baloo 2',sans-serif;color:var(--marinho)}
+  .quatro b{display:block;font:800 16px/1.15 'Baloo 2',sans-serif;color:var(--amarelo)}
   .quatro small{display:block;font-size:13.5px;color:var(--cinza);margin-top:4px;line-height:1.3}
 
-  /* 3. Veja por dentro + Esteira + Você imprime -> Ele pinta */
+  /* 3. Veja por dentro + Livreto + Esteira + Antes/Depois */
+  .foto-destaque{
+    margin-top:16px;
+    border-radius:16px;
+    overflow:hidden;
+    border:2px solid var(--borda);
+    background:var(--card-esc);
+    box-shadow:0 8px 22px rgba(0,0,0,.35);
+  }
+  .foto-destaque img{width:100%;height:auto}
+  .foto-destaque figcaption{
+    padding:10px 12px;
+    font-size:13.5px;
+    color:var(--branco);
+    text-align:center;
+    background:var(--card);
+    font-weight:700;
+  }
+  .foto-destaque figcaption span{color:var(--amarelo)}
+
   .dica-zoom{
     text-align:center;
     font-size:13.5px;
-    color:var(--marinho);
+    color:var(--amarelo);
     font-weight:800;
-    margin:14px 0 8px;
+    margin:20px 0 8px;
   }
   .esteira{overflow:hidden;margin:0 -18px;padding:4px 0 8px}
   .esteira .trilho{display:flex;gap:12px;width:max-content;animation:corre 58s linear infinite}
@@ -298,7 +346,7 @@
     width:auto;
     border-radius:12px;
     border:1.5px solid var(--borda);
-    box-shadow:0 4px 12px rgba(27,46,107,.10);
+    box-shadow:0 6px 16px rgba(0,0,0,.45);
     cursor:zoom-in;
     background:#fff;
   }
@@ -307,19 +355,20 @@
   .pares-tit{
     text-align:center;
     font:800 20px/1.2 'Baloo 2',sans-serif;
-    color:var(--marinho);
+    color:var(--amarelo);
     margin:24px 0 4px;
   }
   .pares{display:grid;gap:12px;margin-top:12px}
   .par{
-    background:#fff;
+    background:var(--card);
     border:1.5px solid var(--borda);
     border-radius:16px;
     padding:12px;
+    margin:0;
   }
   .par figcaption{text-align:center;margin-bottom:10px}
-  .par figcaption b{display:block;font:800 17px/1.15 'Baloo 2',sans-serif;color:var(--marinho)}
-  .par figcaption small{color:var(--cinza);font-size:13.5px;font-weight:600}
+  .par figcaption b{display:block;font:800 17px/1.15 'Baloo 2',sans-serif;color:var(--branco)}
+  .par figcaption small{color:var(--amarelo);font-size:13.5px;font-weight:700}
   .dupla{
     display:grid;
     grid-template-columns:1fr 24px 1fr;
@@ -331,11 +380,11 @@
     aspect-ratio:3/4;
     object-fit:cover;
     border-radius:10px;
-    border:1px solid var(--borda);
+    border:1.5px solid var(--borda);
     cursor:zoom-in;
     background:#fff;
   }
-  .dupla i{font-style:normal;text-align:center;color:var(--marinho);font-size:19px;font-weight:900}
+  .dupla i{font-style:normal;text-align:center;color:var(--amarelo);font-size:19px;font-weight:900}
   .dupla span{
     display:block;
     text-align:center;
@@ -344,7 +393,7 @@
     margin-top:6px;
     color:var(--cinza);
   }
-  .dupla .ok{color:var(--verde-esc)}
+  .dupla .ok{color:var(--verde-claro)}
 
   .btn-ver100{
     display:flex;
@@ -355,13 +404,13 @@
     margin-top:16px;
     padding:13px 14px;
     border-radius:14px;
-    border:2px dashed var(--marinho);
-    background:#fff;
-    color:var(--marinho);
+    border:2px dashed var(--amarelo);
+    background:rgba(255,210,63,.08);
+    color:var(--amarelo);
     font:800 16px 'Nunito',sans-serif;
     cursor:pointer;
   }
-  .btn-ver100:active{background:var(--azul-bg)}
+  .btn-ver100:active{background:rgba(255,210,63,.18)}
 
   /* 4. Como funciona em 3 passos */
   .passos{display:grid;gap:12px;margin-top:18px}
@@ -369,50 +418,52 @@
     display:flex;
     gap:14px;
     align-items:center;
-    background:#fff;
+    background:var(--card);
     border:1.5px solid var(--borda);
     border-radius:16px;
     padding:14px;
   }
   .passo .n{
     flex:none;
-    width:56px;
-    height:56px;
+    width:58px;
+    height:58px;
     border-radius:14px;
-    background:#fff3c4;
+    background:var(--amarelo);
+    color:#111827;
     display:flex;
     flex-direction:column;
     align-items:center;
     justify-content:center;
-    font-size:24px;
+    font-size:23px;
     line-height:1;
   }
-  .passo .n small{font-size:10.5px;font-weight:900;color:var(--marinho);margin-top:3px;letter-spacing:.04em}
-  .passo b{display:block;font:800 18.5px/1.15 'Baloo 2',sans-serif;color:var(--marinho)}
+  .passo .n small{font-size:10px;font-weight:900;color:#111827;margin-top:3px;letter-spacing:.04em}
+  .passo b{display:block;font:800 18.5px/1.15 'Baloo 2',sans-serif;color:var(--branco)}
   .passo p{margin-top:3px;font-size:14.5px;color:var(--cinza);line-height:1.4}
 
   .nota-idade{
     margin-top:14px;
-    background:var(--azul-bg);
-    border:1.5px solid #cbd9fb;
+    background:rgba(255,210,63,.12);
+    border:1.5px solid rgba(255,210,63,.45);
     border-radius:14px;
     padding:12px 14px;
     font-size:14.5px;
-    color:var(--marinho);
+    color:var(--tinta);
     line-height:1.4;
   }
+  .nota-idade b{color:var(--amarelo)}
 
   /* 5. Depoimentos */
   .depo-card{
-    background:var(--creme);
-    border:2px solid #f0d78c;
+    background:var(--card);
+    border:2px solid var(--borda);
     border-radius:18px;
     padding:16px;
     margin-top:16px;
   }
   .depo-card .aspas{
     font:800 18.5px/1.28 'Baloo 2',sans-serif;
-    color:var(--marinho);
+    color:var(--amarelo);
     text-align:center;
     margin-bottom:12px;
   }
@@ -428,10 +479,10 @@
   .depo-card .quem{
     margin-top:10px;
     padding-top:10px;
-    border-top:1px dashed #e2cfa1;
+    border-top:1px dashed var(--borda);
     font-weight:800;
     font-size:14.5px;
-    color:var(--marinho);
+    color:var(--branco);
   }
   .depo-card .quem small{display:block;font-weight:600;font-size:12.5px;color:var(--cinza);margin-top:2px}
 
@@ -439,7 +490,7 @@
     position:relative;
     border-radius:12px;
     overflow:hidden;
-    background:#b91c1c;
+    background:#7f1d1d;
     aspect-ratio:540/672;
     cursor:pointer;
   }
@@ -451,8 +502,9 @@
     transform:translateX(-50%);
     border:0;
     border-radius:99px;
-    background:rgba(20,24,40,.88);
-    color:#fff;
+    background:rgba(12,20,40,.92);
+    color:var(--amarelo);
+    border:1.5px solid var(--amarelo);
     font:800 14.5px/1 'Nunito',sans-serif;
     padding:11px 16px;
     white-space:nowrap;
@@ -464,8 +516,8 @@
     width:100%;
     height:auto;
     border-radius:12px;
-    border:1px solid var(--borda);
-    box-shadow:0 4px 12px rgba(27,46,107,.08);
+    border:1.5px solid var(--borda);
+    box-shadow:0 4px 12px rgba(0,0,0,.35);
   }
   .fonte-nota{text-align:center;font-size:12.5px;color:var(--cinza);margin-top:8px}
 
@@ -484,23 +536,23 @@
     flex:none;
     width:82%;
     scroll-snap-align:center;
-    background:#fff;
+    background:var(--card);
     border:1.5px solid var(--borda);
     border-radius:16px;
     overflow:hidden;
   }
-  .carro .card img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .carro .card img{width:100%;aspect-ratio:4/3;object-fit:cover}
   .carro .card p{padding:12px 14px 14px;font-size:14.5px;text-align:center;color:var(--cinza)}
-  .carro .card p b{display:block;font:800 18px 'Baloo 2',sans-serif;color:var(--marinho);margin-bottom:2px}
+  .carro .card p b{display:block;font:800 18px 'Baloo 2',sans-serif;color:var(--amarelo);margin-bottom:2px}
   .seta{
     position:absolute;
-    top:36%;
+    top:34%;
     width:38px;
     height:38px;
     border-radius:50%;
-    border:0;
-    background:rgba(27,46,107,.88);
-    color:#fff;
+    border:2px solid var(--amarelo);
+    background:rgba(12,20,40,.9);
+    color:var(--amarelo);
     font-size:22px;
     cursor:pointer;
     z-index:2;
@@ -520,7 +572,7 @@
     aspect-ratio:3/4;
     object-fit:cover;
     border-radius:10px;
-    border:1px solid var(--borda);
+    border:1.5px solid var(--borda);
   }
   .ilustr{text-align:center;font-size:12px;color:var(--cinza);margin-top:6px}
 
@@ -528,14 +580,16 @@
   .aviso-so-completo{
     display:table;
     margin:10px auto 0;
-    background:#fff3c4;
-    color:#6b4b00;
+    background:rgba(255,84,84,.16);
+    border:1.5px solid rgba(255,84,84,.5);
+    color:#ffd9d9;
     font-weight:800;
     font-size:13.5px;
-    padding:6px 12px;
+    padding:7px 12px;
     border-radius:10px;
     text-align:center;
   }
+  .aviso-so-completo b{color:var(--amarelo)}
   .grade7{
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -543,7 +597,7 @@
     margin-top:16px;
   }
   .bn{
-    background:#fff;
+    background:var(--card);
     border:1.5px solid var(--borda);
     border-radius:16px;
     overflow:hidden;
@@ -555,86 +609,90 @@
   .bn img{width:100%;aspect-ratio:5/4;object-fit:cover}
   .bn:first-child img{aspect-ratio:3/2;object-position:50% 55%}
   .bn .tx{flex:1;display:flex;flex-direction:column;padding:10px 10px 12px}
-  .bn .nb{font-size:12px;font-weight:900;color:var(--verde-esc);letter-spacing:.04em;text-transform:uppercase}
-  .bn h3{font-size:17px;margin-top:2px;text-wrap:balance}
+  .bn .nb{font-size:12px;font-weight:900;color:var(--amarelo);letter-spacing:.04em;text-transform:uppercase}
+  .bn h3{font-size:17px;margin-top:2px;text-wrap:balance;color:var(--branco)}
   .bn:first-child h3{font-size:21px}
   .bn p{font-size:13.5px;color:var(--cinza);margin:5px 0 8px;line-height:1.35}
   .bn .val{margin-top:auto;font-size:13.5px;font-weight:800}
-  .bn .val s{color:#8c95a6;font-weight:700;margin-right:4px}
-  .bn .val b{color:var(--verde-esc)}
+  .bn .val s{color:#94a3b8;font-weight:700;margin-right:4px}
+  .bn .val b{color:var(--verde-claro)}
   .soma7{
     margin-top:14px;
     background:var(--verde-bg);
-    border:1.5px solid #a8deb9;
+    border:1.5px solid var(--verde-claro);
     border-radius:12px;
-    padding:10px 12px;
+    padding:11px 12px;
     text-align:center;
     font-size:15px;
     font-weight:700;
-    color:#144424;
+    color:var(--branco);
   }
-  .soma7 s{color:#6a7c70}
-  .soma7 b{color:var(--verde-esc)}
+  .soma7 s{color:#94a3b8}
+  .soma7 b{color:var(--amarelo)}
 
   /* 8. Oferta e Planos */
   .comp-planos{
     width:100%;
     border-collapse:collapse;
     margin-top:18px;
-    background:#fff;
+    background:var(--card);
     border-radius:14px;
     overflow:hidden;
     border:1.5px solid var(--borda);
     font-size:14px;
+    color:var(--tinta);
   }
-  .comp-planos th,.comp-planos td{padding:10px 8px;border-bottom:1px solid #eee7d7;text-align:center}
-  .comp-planos th:first-child,.comp-planos td:first-child{text-align:left;padding-left:12px;font-weight:700}
-  .comp-planos thead th{background:var(--marinho);color:#fff;font:800 14px 'Baloo 2',sans-serif}
-  .comp-planos thead th.dest{background:#d9a60f;color:#2b1f00}
+  .comp-planos th,.comp-planos td{padding:10px 8px;border-bottom:1px solid var(--borda);text-align:center}
+  .comp-planos th:first-child,.comp-planos td:first-child{text-align:left;padding-left:12px;font-weight:700;color:var(--branco)}
+  .comp-planos thead th{background:#1b2c59;color:var(--branco);font:800 14px 'Baloo 2',sans-serif}
+  .comp-planos thead th.dest{background:var(--amarelo);color:#111827}
   .comp-planos tbody tr:last-child td{border-bottom:0}
-  .comp-planos .ok{color:var(--verde-esc);font-weight:900;font-size:16px}
-  .comp-planos .no{color:#9ca4b3;font-weight:800}
+  .comp-planos .ok{color:var(--verde-claro);font-weight:900;font-size:16px}
+  .comp-planos .no{color:#94a3b8;font-weight:800}
 
   .plano{
-    background:#fff;
+    background:var(--card);
     border-radius:20px;
     padding:18px 16px;
     position:relative;
     margin-top:20px;
   }
   .plano.basico{
-    border:2px solid #cbd3e3;
+    border:2px solid var(--borda);
   }
   .plano.basico .tag-p{
     display:inline-block;
-    background:var(--azul-bg);
-    color:var(--marinho);
+    background:rgba(255,255,255,.1);
+    color:var(--amarelo);
     font-weight:900;
     font-size:11.5px;
     letter-spacing:.05em;
     padding:4px 10px;
     border-radius:99px;
   }
-  .plano.basico h3{font-size:24px;margin-top:6px}
+  .plano.basico h3{font-size:24px;margin-top:6px;color:var(--branco)}
   .plano.basico ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:7px}
-  .plano.basico li{display:flex;gap:8px;align-items:flex-start;font-size:15px}
-  .plano.basico li.nao{color:#7f8899}
+  .plano.basico li{display:flex;gap:8px;align-items:flex-start;font-size:15px;color:var(--tinta)}
+  .plano.basico li.nao{color:#94a3b8}
   .plano.basico li i{font-style:normal;flex:none}
   .dica-passaporte{
     margin-top:10px;
     font-size:13px;
     color:var(--cinza);
-    background:#f7f8fb;
+    background:var(--card-esc);
+    border:1px solid var(--borda);
     border-radius:10px;
-    padding:8px 10px;
+    padding:9px 10px;
     line-height:1.35;
   }
+  .dica-passaporte b{color:var(--amarelo)}
 
   .plano.completo{
-    margin-top:32px;
+    margin-top:34px;
     border:3.5px solid var(--amarelo);
-    box-shadow:0 12px 30px rgba(27,46,107,.16);
-    padding-top:28px;
+    box-shadow:0 14px 36px rgba(0,0,0,.55), 0 0 24px rgba(255,210,63,.16);
+    padding-top:30px;
+    background:linear-gradient(180deg,#182852 0%,#101b38 100%);
   }
   .selo-top{
     position:absolute;
@@ -642,21 +700,21 @@
     left:50%;
     transform:translateX(-50%);
     background:var(--vermelho);
-    color:#fff;
+    color:var(--branco);
     font:800 14.5px 'Baloo 2',sans-serif;
     letter-spacing:.04em;
     padding:6px 18px;
     border-radius:99px;
-    border:2px solid #fff;
+    border:2px solid var(--amarelo);
     white-space:nowrap;
-    box-shadow:0 4px 10px rgba(217,59,53,.35);
+    box-shadow:0 4px 12px rgba(255,84,84,.45);
   }
-  .plano.completo h3{font-size:28px;text-align:center}
+  .plano.completo h3{font-size:29px;text-align:center;color:var(--branco)}
   .plano.completo .sub-c{
     text-align:center;
     font-size:14.5px;
     font-weight:800;
-    color:var(--verde-esc);
+    color:var(--amarelo);
     margin-top:4px;
   }
   .box-capa{
@@ -664,31 +722,31 @@
     border:1.5px solid var(--borda);
     border-radius:14px;
     overflow:hidden;
-    background:var(--creme);
+    background:var(--card-esc);
     text-align:center;
-    padding-bottom:10px;
+    padding-bottom:11px;
   }
   .box-capa img{width:100%;height:auto}
-  .box-capa b{display:block;font-size:16.5px;color:var(--marinho);margin:8px 10px 2px}
-  .box-capa span{font-size:14px;color:var(--verde-esc);font-weight:800}
+  .box-capa b{display:block;font-size:16.5px;color:var(--branco);margin:9px 10px 2px}
+  .box-capa span{font-size:14px;color:var(--verde-claro);font-weight:800}
 
   .vip-box{
     margin-top:14px;
-    background:#fff9e0;
-    border:2px solid #e0b324;
+    background:rgba(255,210,63,.08);
+    border:2px solid var(--amarelo);
     border-radius:16px;
     padding:12px 10px;
   }
   .vip-tit{
     text-align:center;
     font:800 17px/1.15 'Baloo 2',sans-serif;
-    color:#6b4b00;
+    color:var(--amarelo);
   }
   .vip-sub{
     text-align:center;
     font-size:12.5px;
     font-weight:800;
-    color:#7a5800;
+    color:var(--tinta);
     margin:2px 0 10px;
   }
   .vip-grade{
@@ -697,43 +755,45 @@
     gap:8px;
   }
   .vip-item{
-    background:#fff;
+    background:var(--card-esc);
     border-radius:12px;
     overflow:hidden;
     text-align:center;
-    border:1px solid #ecd996;
+    border:1px solid var(--borda);
     display:flex;
     flex-direction:column;
   }
   .vip-item img{width:100%;aspect-ratio:4/3;object-fit:cover}
   .vip-item .vc{padding:7px 7px 9px;display:flex;flex-direction:column;flex:1}
-  .vip-item b{font-size:13.5px;color:var(--marinho);line-height:1.2}
+  .vip-item b{font-size:13.5px;color:var(--branco);line-height:1.2}
   .vip-item p{font-size:12px;color:var(--cinza);line-height:1.3;margin:3px 0 6px}
-  .vip-item em{margin-top:auto;font-style:normal;font-size:12px;font-weight:900;color:var(--verde-esc)}
-  .vip-item em s{color:#8c95a6;font-weight:700;margin-right:3px}
+  .vip-item em{margin-top:auto;font-style:normal;font-size:12px;font-weight:900;color:var(--verde-claro)}
+  .vip-item em s{color:#94a3b8;font-weight:700;margin-right:3px}
 
   .conta-final{
     margin-top:12px;
     padding:10px;
-    background:#fff;
+    background:var(--card-esc);
     border-radius:10px;
-    border:1px dashed #c9980c;
+    border:1px dashed var(--amarelo);
     font-size:13.5px;
     text-align:center;
-    color:#4c3800;
+    color:var(--tinta);
     line-height:1.4;
   }
-  .conta-final s{color:#8a7230}
+  .conta-final b{color:var(--amarelo)}
+  .conta-final s{color:#ff8f8f}
 
   .preco-bloco{text-align:center;margin:16px 0 14px}
-  .preco-bloco .de{font-size:14.5px;font-weight:700;color:var(--cinza)}
-  .preco-bloco .de s{color:#8c95a6}
+  .preco-bloco .de{font-size:15px;font-weight:700;color:var(--cinza)}
+  .preco-bloco .de s{color:var(--vermelho)}
   .preco-bloco .valor{
-    font:800 50px/1 'Baloo 2',sans-serif;
-    color:var(--verde-esc);
-    margin:2px 0;
+    font:800 54px/1 'Baloo 2',sans-serif;
+    color:var(--amarelo);
+    margin:4px 0 2px;
+    text-shadow:0 2px 10px rgba(255,210,63,.25);
   }
-  .preco-bloco .valor.bas{font-size:40px;color:var(--marinho)}
+  .preco-bloco .valor.bas{font-size:42px;color:var(--branco);text-shadow:none}
   .preco-bloco .info{font-size:13.5px;font-weight:700;color:var(--cinza)}
 
   .aviso-pdf{
@@ -748,7 +808,7 @@
   .garantia-box{
     margin-top:18px;
     background:var(--verde-bg);
-    border:2px solid #9ad9b0;
+    border:2px solid var(--verde-claro);
     border-radius:16px;
     padding:16px;
     display:flex;
@@ -756,12 +816,12 @@
     align-items:center;
   }
   .garantia-box .esc{font-size:38px;line-height:1;flex:none}
-  .garantia-box h4{font-size:19px;color:var(--verde-esc)}
-  .garantia-box p{font-size:14.5px;color:#174728;margin-top:3px;line-height:1.4}
+  .garantia-box h4{font-size:19px;color:var(--amarelo)}
+  .garantia-box p{font-size:14.5px;color:var(--tinta);margin-top:3px;line-height:1.4}
 
   /* 9. FAQ */
   .faq details{
-    background:#fff;
+    background:var(--card);
     border:1.5px solid var(--borda);
     border-radius:14px;
     padding:13px 15px;
@@ -770,7 +830,7 @@
   .faq summary{
     font-weight:800;
     font-size:16px;
-    color:var(--marinho);
+    color:var(--branco);
     cursor:pointer;
     list-style:none;
     display:flex;
@@ -780,22 +840,23 @@
   }
   .faq summary::-webkit-details-marker{display:none}
   .faq summary::after{content:"+";font-size:22px;font-weight:800;color:var(--vermelho);line-height:1;flex:none}
-  .faq details[open] summary::after{content:"−"}
+  .faq details[open] summary::after{content:"−";color:var(--amarelo)}
   .faq details p{margin-top:9px;font-size:15px;color:var(--cinza);line-height:1.45}
 
   /* Rodapé */
   footer{
-    background:var(--marinho-esc);
-    color:#cbd3e6;
+    background:#050812;
+    color:#cbd5e1;
     font-size:12.5px;
     line-height:1.5;
     padding:24px 18px 98px;
     text-align:center;
     display:grid;
     gap:10px;
+    border-top:1px solid var(--borda);
   }
-  footer b{color:#fff}
-  footer a{color:#e6ecf8;text-decoration:underline}
+  footer b{color:var(--amarelo)}
+  footer a{color:var(--branco);text-decoration:underline}
 
   /* Barra fixa inferior */
   .fixo{
@@ -804,20 +865,21 @@
     transform:translateX(-50%);
     bottom:0;
     width:min(480px,100%);
-    background:var(--marinho-esc);
+    background:#060a17;
+    border-top:2px solid var(--amarelo);
     padding:9px 14px 12px;
     z-index:20;
-    box-shadow:0 -4px 16px rgba(0,0,0,.22);
+    box-shadow:0 -6px 20px rgba(0,0,0,.5);
     transition:opacity .25s ease, transform .25s ease;
   }
   .fixo.some{opacity:0;pointer-events:none;transform:translate(-50%,100%)}
-  .fixo .f-top{text-align:center;color:#e6ecf8;font-size:12.5px;font-weight:700;margin-bottom:6px}
+  .fixo .f-top{text-align:center;color:var(--branco);font-size:12.5px;font-weight:700;margin-bottom:6px}
   .fixo .f-top b{color:var(--amarelo);font-variant-numeric:tabular-nums}
   .fixo a{
     display:block;
     text-align:center;
     background:var(--verde);
-    color:#fff;
+    color:var(--branco);
     text-decoration:none;
     font:800 16.5px 'Baloo 2',sans-serif;
     padding:11px 12px;
@@ -831,7 +893,7 @@
     position:fixed;
     inset:0;
     z-index:300;
-    background:rgba(18,26,48,.92);
+    background:rgba(4,7,18,.95);
     display:none;
     overflow-y:auto;
     padding:16px 12px 22px;
@@ -852,11 +914,11 @@
       width:auto;max-width:none;max-height:none;
     }
   }
-  .zoom .nome{color:#fff;font:800 20px/1.2 'Baloo 2',sans-serif;text-align:center}
-  .zoom .arraste{color:#dbe4ff;font-size:14px;font-weight:700}
+  .zoom .nome{color:var(--amarelo);font:800 20px/1.2 'Baloo 2',sans-serif;text-align:center}
+  .zoom .arraste{color:var(--branco);font-size:14px;font-weight:700}
   .zoom .fechar{
-    background:#fff;
-    color:var(--marinho);
+    background:var(--vermelho);
+    color:var(--branco);
     border:0;
     border-radius:99px;
     padding:12px 28px;
@@ -869,7 +931,7 @@
     position:fixed;
     inset:0;
     z-index:260;
-    background:rgba(18,26,48,.68);
+    background:rgba(4,7,18,.82);
     display:none;
     align-items:flex-end;
     justify-content:center;
@@ -877,7 +939,8 @@
   .m100.on{display:flex}
   @media(min-width:600px){.m100{align-items:center}}
   .m100-caixa{
-    background:var(--creme);
+    background:var(--fundo-pag);
+    border:2px solid var(--borda);
     width:100%;
     max-width:520px;
     height:92dvh;
@@ -885,20 +948,20 @@
     display:flex;
     flex-direction:column;
     overflow:hidden;
-    box-shadow:0 -8px 30px rgba(0,0,0,.3);
+    box-shadow:0 -10px 36px rgba(0,0,0,.6);
   }
   @media(min-width:600px){.m100-caixa{border-radius:20px;height:88dvh}}
   .m100-topo{
     padding:12px 14px 10px;
     border-bottom:1px solid var(--borda);
-    background:#fff;
+    background:var(--fundo-alt);
   }
   .m100-linha1{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .m100-linha1 b{font:800 20px 'Baloo 2',sans-serif;color:var(--marinho)}
+  .m100-linha1 b{font:800 20px 'Baloo 2',sans-serif;color:var(--amarelo)}
   .m100-x{
     border:0;
-    background:var(--marinho);
-    color:#fff;
+    background:var(--vermelho);
+    color:var(--branco);
     width:36px;height:36px;
     border-radius:50%;
     font-size:18px;
@@ -910,10 +973,12 @@
     margin-top:8px;
     padding:10px 12px;
     border-radius:10px;
-    border:1.5px solid #cbd3e3;
+    border:1.5px solid var(--borda);
+    background:var(--card-esc);
     font:600 15px 'Nunito',sans-serif;
-    color:var(--tinta);
+    color:var(--branco);
   }
+  .m100-busca::placeholder{color:#94a3b8}
   .m100-filtros{
     display:flex;
     gap:6px;
@@ -924,75 +989,77 @@
   .m100-filtros::-webkit-scrollbar{display:none}
   .m100-filtros button{
     flex:none;
-    border:1.5px solid var(--marinho);
-    background:#fff;
-    color:var(--marinho);
+    border:1.5px solid var(--amarelo);
+    background:transparent;
+    color:var(--amarelo);
     font:800 13px 'Nunito',sans-serif;
     padding:6px 12px;
     border-radius:99px;
     cursor:pointer;
   }
-  .m100-filtros button.ativo{background:var(--marinho);color:#fff}
+  .m100-filtros button.ativo{background:var(--amarelo);color:#111827}
   .m100-corpo{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px}
   .m100-qtd{font-size:13px;font-weight:800;color:var(--cinza);margin-bottom:8px;text-align:center}
   .g3c{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px}
   .g3c figure{margin:0}
   .g3c img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:1px solid var(--borda);background:#fff}
-  .g3c figcaption{font-size:12px;line-height:1.25;text-align:center;margin-top:4px;color:var(--marinho);font-weight:700}
-  .g3c figcaption small{display:block;font-weight:600;color:var(--cinza);font-size:11px;margin-top:1px}
-  .m100-pe{padding:10px 14px 14px;border-top:1px solid var(--borda);background:#fff}
+  .g3c figcaption{font-size:12px;line-height:1.25;text-align:center;margin-top:4px;color:var(--branco);font-weight:700}
+  .g3c figcaption small{display:block;font-weight:600;color:var(--amarelo);font-size:11px;margin-top:1px}
+  .m100-pe{padding:10px 14px 14px;border-top:1px solid var(--borda);background:var(--fundo-alt)}
 
   /* Modal Roleta */
-  #rl-veu{position:fixed;inset:0;background:rgba(18,26,48,.68);z-index:9996;display:none}
+  #rl-veu{position:fixed;inset:0;background:rgba(4,7,18,.84);z-index:9996;display:none}
   #roleta{
     position:fixed;left:12px;right:12px;top:50%;transform:translateY(-50%);
     max-width:420px;margin:0 auto;
-    background:var(--creme);border:3px solid var(--amarelo);border-radius:20px;
+    background:var(--fundo-alt);border:3px solid var(--amarelo);border-radius:20px;
     padding:18px 16px 14px;z-index:9997;display:none;text-align:center;
     max-height:calc(100dvh - 24px);overflow:auto;
-    box-shadow:0 12px 40px rgba(0,0,0,.35);
+    box-shadow:0 16px 48px rgba(0,0,0,.65);
   }
   #roleta.on,#rl-veu.on{display:block}
   #roleta .rl-x{position:absolute;right:6px;top:2px;font-size:28px;color:var(--cinza);background:none;border:0;padding:4px 10px;cursor:pointer}
-  #roleta .rl-k{display:inline-block;background:var(--vermelho);color:#fff;font-weight:900;font-size:11.5px;letter-spacing:.08em;padding:5px 12px;border-radius:99px}
-  #roleta h2{font-size:24px;margin:10px 0 6px}
+  #roleta .rl-k{display:inline-block;background:var(--vermelho);color:var(--branco);font-weight:900;font-size:11.5px;letter-spacing:.08em;padding:5px 12px;border-radius:99px}
+  #roleta h2{font-size:24px;margin:10px 0 6px;color:var(--branco)}
   #roleta .rl-sub{font-size:15px;line-height:1.45;margin:0 0 18px;color:var(--tinta)}
-  #roleta .rl-dest{background:var(--amarelo);color:var(--marinho);font-weight:800;padding:1px 7px;border-radius:6px;white-space:nowrap}
+  #roleta .rl-dest{background:var(--amarelo);color:#111827;font-weight:800;padding:1px 7px;border-radius:6px;white-space:nowrap}
   #roleta .rl-roda{position:relative;width:254px;height:254px;margin:0 auto 18px}
-  #roleta canvas{width:254px;height:254px;display:block;border-radius:50%;box-shadow:0 0 0 6px var(--marinho),0 0 0 9px var(--amarelo),0 8px 20px rgba(0,0,0,.22)}
+  #roleta canvas{width:254px;height:254px;display:block;border-radius:50%;box-shadow:0 0 0 6px #1e326e,0 0 0 9px var(--amarelo),0 8px 20px rgba(0,0,0,.5)}
   #roleta .rl-seta{position:absolute;left:50%;top:-14px;margin-left:-14px;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid var(--vermelho);z-index:2}
-  #roleta .rl-meio{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--amarelo);border:4px solid #fff;color:var(--marinho);font:800 14.5px 'Baloo 2',sans-serif;cursor:pointer;z-index:2;box-shadow:0 3px 8px rgba(0,0,0,.25)}
-  #roleta .rl-btn{display:block;width:100%;border:0;cursor:pointer;background:var(--amarelo);color:var(--tinta);font:800 19px 'Baloo 2',sans-serif;padding:13px;border-radius:14px;box-shadow:0 4px 0 var(--amarelo-esc);text-decoration:none}
+  #roleta .rl-meio{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--amarelo);border:4px solid #fff;color:#111827;font:800 14.5px 'Baloo 2',sans-serif;cursor:pointer;z-index:2;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+  #roleta .rl-btn{display:block;width:100%;border:0;cursor:pointer;background:var(--amarelo);color:#111827;font:800 19px 'Baloo 2',sans-serif;padding:13px;border-radius:14px;box-shadow:0 4px 0 var(--amarelo-esc);text-decoration:none}
   #roleta .rl-btn[disabled]{opacity:.55;cursor:default}
   #roleta .rl-premio{display:none}
   #roleta.ganhou .rl-giro{display:none}
   #roleta.ganhou .rl-premio{display:block}
   #roleta .rl-fogos{font-size:32px;margin:2px 0 4px}
-  #roleta .rl-capa{display:block;width:100%;max-width:240px;margin:6px auto 10px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
-  #roleta .rl-leva{font-size:14px;text-align:left;margin:6px auto 10px;max-width:290px;padding:0;list-style:none;display:grid;gap:4px}
+  #roleta .rl-capa{display:block;width:100%;max-width:240px;margin:6px auto 10px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+  #roleta .rl-leva{font-size:14px;text-align:left;margin:6px auto 10px;max-width:290px;padding:0;list-style:none;display:grid;gap:4px;color:var(--tinta)}
   #roleta .rl-preco{margin:6px 0 6px;color:var(--cinza);font-size:14.5px}
-  #roleta .rl-preco b{display:block;font:800 42px/1 'Baloo 2',sans-serif;color:var(--verde-esc);margin:2px 0}
-  #roleta .rl-ok{background:var(--verde);color:#fff;box-shadow:0 4px 0 var(--verde-esc);margin-top:6px}
+  #roleta .rl-preco s{color:var(--vermelho)}
+  #roleta .rl-preco b{display:block;font:800 44px/1 'Baloo 2',sans-serif;color:var(--amarelo);margin:2px 0}
+  #roleta .rl-ok{background:var(--verde);color:var(--branco);box-shadow:0 4px 0 var(--verde-esc);margin-top:6px}
   #roleta .rl-mini{font-size:12.5px;color:var(--cinza);margin-top:8px}
   #roleta .rl-nao{display:inline-block;margin-top:10px;font-size:13.5px;color:var(--cinza);text-decoration:underline}
 
   /* Modal Downsell (Primeira Sala R$ 19,90) */
-  #dw-veu{position:fixed;inset:0;background:rgba(18,26,48,.65);z-index:9998;display:none}
+  #dw-veu{position:fixed;inset:0;background:rgba(4,7,18,.84);z-index:9998;display:none}
   #dw-jan{
     position:fixed;left:14px;right:14px;top:50%;transform:translateY(-50%);
     max-width:420px;margin:0 auto;
-    background:var(--creme);border:3px solid var(--amarelo);border-radius:20px;
+    background:var(--fundo-alt);border:3px solid var(--amarelo);border-radius:20px;
     padding:20px 16px 14px;max-height:calc(100dvh - 28px);overflow-y:auto;
-    box-shadow:0 12px 40px rgba(0,0,0,.3);text-align:center;z-index:9999;display:none;
+    box-shadow:0 16px 48px rgba(0,0,0,.65);text-align:center;z-index:9999;display:none;
   }
   #dw-jan .dw-x{position:absolute;right:8px;top:4px;font-size:28px;color:var(--cinza);background:none;border:0;padding:4px 10px;cursor:pointer}
-  #dw-jan .dw-k{display:inline-block;background:var(--vermelho);color:#fff;font-weight:900;font-size:11.5px;letter-spacing:.08em;padding:5px 12px;border-radius:99px}
-  #dw-jan h2{font-size:25px;margin:10px 0 6px}
+  #dw-jan .dw-k{display:inline-block;background:var(--vermelho);color:var(--branco);font-weight:900;font-size:11.5px;letter-spacing:.08em;padding:5px 12px;border-radius:99px}
+  #dw-jan h2{font-size:25px;margin:10px 0 6px;color:var(--branco)}
   #dw-jan .dw-sub{font-size:15.5px;margin:0 0 12px;color:var(--tinta)}
-  #dw-jan .dw-capa{display:block;width:100%;max-width:260px;height:auto;margin:0 auto 10px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+  #dw-jan .dw-sub b{color:var(--amarelo)}
+  #dw-jan .dw-capa{display:block;width:100%;max-width:260px;height:auto;margin:0 auto 10px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
   #dw-jan .dw-preco{font-size:13.5px;color:var(--cinza);font-weight:700}
-  #dw-jan .dw-preco b{display:block;font:800 34px/1.1 'Baloo 2',sans-serif;color:var(--marinho)}
-  #dw-jan .dw-btn{display:block;background:var(--amarelo);color:var(--tinta);font:800 19px 'Baloo 2',sans-serif;padding:13px;border-radius:14px;margin:12px 0 8px;text-decoration:none;box-shadow:0 4px 0 var(--amarelo-esc)}
+  #dw-jan .dw-preco b{display:block;font:800 36px/1.1 'Baloo 2',sans-serif;color:var(--amarelo)}
+  #dw-jan .dw-btn{display:block;background:var(--amarelo);color:#111827;font:800 19px 'Baloo 2',sans-serif;padding:13px;border-radius:14px;margin:12px 0 8px;text-decoration:none;box-shadow:0 4px 0 var(--amarelo-esc)}
   #dw-jan .dw-mini{font-size:12.5px;color:var(--cinza)}
   #dw-jan .dw-nao{display:inline-block;margin-top:10px;font-size:13.5px;color:var(--cinza);text-decoration:underline;background:none;border:0;cursor:pointer;font-family:inherit}
 </style>
@@ -1010,16 +1077,16 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
   <div class="topo-barra">⏰ Oferta de hoje acaba em <b class="conta-h">--:--:--</b></div>
 
   <!-- Marca -->
-  <div class="logo">Pequeno <em>Museu</em></div>
+  <div class="logo">Pequeno <em>Museu</em><span>.</span></div>
 
   <!-- 1. Dobra principal -->
   <section class="heroi">
     <div class="pill-idade">🖍️ PDF PARA IMPRIMIR · 4 A 10 ANOS</div>
-    <h1>Seu filho pinta <span>100 quadros famosos</span> pelos números e aprende a história de cada um</h1>
+    <h1>Seu filho pinta <span>100 quadros famosos</span> pelos números e aprende a <strong>história de cada um</strong></h1>
     <p class="lead">É tipo um livro de colorir, só que muito melhor: cada número mostra a cor certa e do lado vem a história real do artista.</p>
 
     <div class="poster">
-      <img src="img/poster-topo.jpg?v=3" alt="100 obras-primas: fichas para colorir e imprimir" fetchpriority="high">
+      <img src="img/hero-kit.jpg" alt="Folhas de colorir de obras famosas com lápis de cor sobre mesa escura" fetchpriority="high">
     </div>
 
     <ul class="lista-ok">
@@ -1039,7 +1106,7 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
   <!-- 2. Comparação rápida -->
   <section>
     <span class="etiqueta-sec">Entenda em 5 segundos</span>
-    <h2 class="titulo">Por que é melhor que um caderno de colorir comum?</h2>
+    <h2 class="titulo">Por que é melhor que um <em>caderno de colorir</em> comum?</h2>
 
     <div class="vs">
       <div class="vs-col nao">
@@ -1069,10 +1136,15 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
   </section>
 
   <!-- 3. Por dentro -->
-  <section class="bg-creme" id="as100">
-    <span class="etiqueta-sec am">Olha por dentro</span>
+  <section class="bg-alt" id="as100">
+    <span class="etiqueta-sec vm">Olha por dentro</span>
     <h2 class="titulo">Como são as <em>100 páginas</em> de verdade</h2>
     <p class="titulo-sub">Você recebe o desenho em branco com números. Do lado vem o quadro original, as cores sugeridas e a história.</p>
+
+    <figure class="foto-destaque" style="margin-left:0;margin-right:0">
+      <img src="img/livro-aberto.jpg" alt="Página aberta mostrando Noite Estrelada numerada de 1 a 6 e o quadro original com cores sugeridas" loading="lazy">
+      <figcaption>Esquerda: <span>desenho numerado</span> · Direita: quadro original, cores e história</figcaption>
+    </figure>
 
     <p class="dica-zoom">👆 Toque em qualquer obra para dar zoom</p>
     <div class="esteira"><div class="trilho">
@@ -1093,7 +1165,7 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
       <figure class="par">
         <figcaption><b>A Noite Estrelada</b><small>Vincent van Gogh</small></figcaption>
         <div class="dupla">
-          <div><img src="img/pb/d/01-noite-estrelada.jpg" alt="A Noite Estrelada para colorir" loading="lazy"><span>Você imprime</span></div>
+          <div><img src="img/noite-estrelada-pb.jpg" alt="A Noite Estrelada para colorir" loading="lazy"><span>Você imprime</span></div>
           <i>➜</i>
           <div><img src="img/pb/g/01-noite-estrelada.jpg" alt="A Noite Estrelada pintada" loading="lazy"><span class="ok">Ele pinta</span></div>
         </div>
@@ -1133,7 +1205,7 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
   <!-- 4. Como funciona em 3 passos -->
   <section>
     <span class="etiqueta-sec">Super simples</span>
-    <h2 class="titulo">Como funciona em 3 passos</h2>
+    <h2 class="titulo">Como funciona em <em>3 passos</em></h2>
     <div class="passos">
       <div class="passo">
         <div class="n">💳<small>PASSO 1</small></div>
@@ -1153,11 +1225,16 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
     </div>
   </section>
 
-  <!-- 5. Provas sociais (sem duplicar prints!) -->
-  <section class="bg-creme">
+  <!-- 5. Provas sociais -->
+  <section class="bg-alt">
     <span class="etiqueta-sec vd">Quem já usa</span>
     <h2 class="titulo">Mães e professoras que <em>aprovaram</em></h2>
     <p class="titulo-sub">Fotos, vídeo e comentários reais de quem já comprou</p>
+
+    <figure class="foto-destaque" style="margin-left:0;margin-right:0">
+      <img src="img/crianca-girassois.jpg" alt="Criança sorrindo segurando pintura dos Girassóis colorida com lápis de cor" loading="lazy">
+      <figcaption>Imprimiu, pintou com lápis de cor e <span>ficou pronto para emoldurar</span></figcaption>
+    </figure>
 
     <div class="depo-card">
       <p class="aspas">“Confesso que fiquei desconfiada, mas minutos depois já estava no meu e-mail e WhatsApp.”</p>
@@ -1193,12 +1270,12 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
   <!-- 6. Onde usar -->
   <section>
     <span class="etiqueta-sec">Menos tela</span>
-    <h2 class="titulo">Perfeito para trocar <em>o celular</em> por lápis de cor</h2>
+    <h2 class="titulo">Perfeito para trocar <strong>o celular</strong> por lápis de cor</h2>
 
     <div class="carro" data-carro>
       <button type="button" class="seta esq" aria-label="Anterior">‹</button>
       <div class="vagao">
-        <div class="card"><img src="img/familia-1.jpg" alt="Pai e filha pintando juntos" loading="lazy"><p><b>Depois do jantar</b>Um momento calmo antes de dormir, pintando e conversando.</p></div>
+        <div class="card"><img src="img/familia-1.jpg" alt="Pai e filha pintando juntos à mesa" loading="lazy"><p><b>Depois do jantar</b>Um momento calmo antes de dormir, pintando e conversando.</p></div>
         <div class="card"><img src="img/familia-2.jpg" alt="Avó e netos pintando" loading="lazy"><p><b>Casa da vovó</b>Atividade pronta na gaveta quando os netos chegam.</p></div>
         <div class="card"><img src="img/familia-3.jpg" alt="Sala de aula pintando obras" loading="lazy"><p><b>Na escola</b>Imprime uma folha para cada aluno da turma.</p></div>
         <div class="card"><img src="img/familia-4.jpg" alt="Irmãos pintando na mesma mesa" loading="lazy"><p><b>Irmãos juntos</b>O pequeno e o mais velho pintando lado a lado, sem briga.</p></div>
@@ -1216,10 +1293,15 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
   </section>
 
   <!-- 7. Os 7 presentes extras (deixa claro que é SÓ no Museu Completo!) -->
-  <section class="bg-creme">
-    <span class="etiqueta-sec am">Presentes do Museu Completo</span>
+  <section class="bg-alt">
+    <span class="etiqueta-sec">Presentes do Museu Completo</span>
     <h2 class="titulo"><em>7 bônus</em> que vão de graça no Museu Completo</h2>
-    <p class="aviso-so-completo">⚠️ Não vêm no plano Básico (R$ 37). São liberados só no Completo (R$ 67).</p>
+    <p class="aviso-so-completo">⚠️ Não vêm no plano Básico (R$ 37). São liberados só no <b>Completo (R$ 67)</b>.</p>
+
+    <figure class="foto-destaque" style="margin-left:0;margin-right:0">
+      <img src="img/bonus-kit.jpg" alt="Kit completo com folhas para colorir, boina azul de papel, medalhas e quebra-cabeça da Noite Estrelada" loading="lazy">
+      <figcaption>Boina, medalhas, quebra-cabeça e fichas <span>tudo para imprimir em casa</span></figcaption>
+    </figure>
 
     <div class="grade7">
       <div class="bn">
@@ -1299,7 +1381,7 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
   <!-- 8. Oferta e Escolha do Plano -->
   <section id="a-oferta">
     <span class="etiqueta-sec vd">Escolha o seu</span>
-    <h2 class="titulo">Qual você prefere?</h2>
+    <h2 class="titulo">Qual você <em>prefere</em>?</h2>
     <p class="titulo-sub">Pagamento único (sem mensalidade). Compare rapidinho:</p>
 
     <table class="comp-planos" aria-label="Comparação entre os planos">
@@ -1363,7 +1445,7 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
         <div class="sub-c">Só R$ 30 a mais que o Básico — e leva os 11 extras!</div>
 
         <div class="box-capa">
-          <img src="img/pb/poster-a04-7bonus.jpg" alt="100 obras-primas + 7 bônus" loading="lazy">
+          <img src="img/bonus-kit.jpg" alt="Museu Completo: 100 obras-primas + 7 bônus" loading="lazy">
           <b>100 obras-primas para colorir</b>
           <span>+ os 7 bônus extras já inclusos</span>
         </div>
@@ -1383,7 +1465,7 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
             </div>
 
             <div class="vip-item">
-              <img src="img/extras/passaporte.jpg?v=2512" alt="Passaporte do Artista" loading="lazy">
+              <img src="img/passaporte.jpg" alt="Passaporte do Artista com mapa-múndi, carimbos e bandeiras" loading="lazy">
               <div class="vc">
                 <b>Passaporte do Artista</b>
                 <p>15 países, bandeiras, carimbos e mapa-múndi</p>
@@ -1441,8 +1523,8 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
   </section>
 
   <!-- 9. Perguntas frequentes -->
-  <section class="bg-creme faq">
-    <h2 class="titulo">Dúvidas rápidas</h2>
+  <section class="bg-alt faq">
+    <h2 class="titulo">Dúvidas <em>rápidas</em></h2>
 
     <details>
       <summary>Como eu recebo o material?</summary>
@@ -1553,7 +1635,7 @@ fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
     <span class="rl-k" style="background:var(--verde-esc)">VOCÊ GANHOU O MAIOR PRÊMIO!</span>
     <h2>Museu Completo por R$ 47</h2>
     <p class="rl-sub">São só <b>R$ 10 a mais</b> que o Básico, e você leva TUDO:</p>
-    <img class="rl-capa" src="img/pb/poster-a04-7bonus.jpg" alt="Museu Completo: 100 obras + 7 bônus" loading="lazy">
+    <img class="rl-capa" src="img/bonus-kit.jpg" alt="Museu Completo: 100 obras + 7 bônus" loading="lazy">
     <ul class="rl-leva">
       <li>✅ As 100 obras-primas + histórias</li>
       <li>✅ Todos os 7 bônus extras</li>
@@ -1917,12 +1999,12 @@ document.querySelectorAll('[data-carro]').forEach(function(c){
   var cv = jan.querySelector('canvas'), cx = cv.getContext('2d');
   var ss = {}, ls = {}; try{ ss = sessionStorage; }catch(e){} try{ ls = localStorage; }catch(e){}
   var F = [
-    ['R$ 47 NO','COMPLETO','#f6c431','#1b2e6b'],
-    ['5%','OFF','#1b2e6b','#fff'],
-    ['BÔNUS','SURPRESA','#d93b35','#fff'],
-    ['QUASE!','','#fdf6e7','#1b2e6b'],
-    ['10%','OFF','#1c9c46','#fff'],
-    ['GIRE DE','NOVO','#3f57a6','#fff']
+    ['R$ 47 NO','COMPLETO','#ffd23f','#111827'],
+    ['5%','OFF','#121d3a','#fff'],
+    ['BÔNUS','SURPRESA','#ff5454','#fff'],
+    ['QUASE!','','#1e326e','#fff'],
+    ['10%','OFF','#20ad52','#fff'],
+    ['GIRE DE','NOVO','#0c1428','#ffd23f']
   ];
   var n = F.length, a = 2 * Math.PI / n, R = 258;
   function desenha(){
