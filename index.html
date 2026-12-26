@@ -1,0 +1,2080 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="facebook-domain-verification" content="gsi6o0wa1h3knyj9gpytlj2wx5e10p" />
+<title>Pequeno Museu · 100 obras-primas para colorir</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --fundo-fora:#e9edf4;
+    --creme:#fdf6e7;
+    --creme-forte:#f7ebd0;
+    --marinho:#1b2e6b;
+    --marinho-esc:#12204d;
+    --tinta:#1e2638;
+    --cinza:#525d73;
+    --borda:#e8dcc2;
+    --amarelo:#f6c431;
+    --amarelo-esc:#c9980c;
+    --vermelho:#d93b35;
+    --verde:#1c9c46;
+    --verde-esc:#137332;
+    --verde-bg:#e9f8ee;
+    --azul-bg:#eef3ff;
+    --raio:18px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--fundo-fora);
+    font-family:'Nunito',system-ui,-apple-system,sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    color:var(--tinta);
+  }
+  img{max-width:100%;display:block}
+  h1,h2,h3,h4{
+    font-family:'Baloo 2',system-ui,sans-serif;
+    color:var(--marinho);
+    line-height:1.15;
+    margin:0;
+  }
+  p{margin:0}
+
+  /* Trava simples de salvamento */
+  img,video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+  #modal100 img,.zoom img{pointer-events:none}
+  @media print{img{visibility:hidden}}
+
+  /* Moldura principal mobile-first */
+  .pagina{
+    max-width:480px;
+    margin:0 auto;
+    background:#fff;
+    min-height:100vh;
+    box-shadow:0 0 32px rgba(27,46,107,.10);
+    overflow-x:clip;
+  }
+
+  section{padding:32px 18px}
+  .bg-creme{background:var(--creme)}
+  .bg-azul{background:var(--azul-bg)}
+
+  .titulo{
+    font-size:27px;
+    font-weight:800;
+    text-align:center;
+    text-wrap:balance;
+  }
+  .titulo em{font-style:normal;color:var(--vermelho)}
+  .titulo-sub{
+    text-align:center;
+    color:var(--cinza);
+    font-size:16px;
+    margin-top:8px;
+    line-height:1.45;
+  }
+  .etiqueta-sec{
+    display:table;
+    margin:0 auto 10px;
+    background:var(--azul-bg);
+    color:var(--marinho);
+    font-weight:900;
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:5px 12px;
+    border-radius:99px;
+  }
+  .etiqueta-sec.vd{background:var(--verde-bg);color:var(--verde-esc)}
+  .etiqueta-sec.am{background:#fff0bd;color:#735000}
+
+  /* Barra de urgência no topo */
+  .topo-barra{
+    background:var(--marinho);
+    color:#fff;
+    text-align:center;
+    padding:8px 10px;
+    font-size:13.5px;
+    font-weight:800;
+    letter-spacing:.02em;
+  }
+  .topo-barra b{
+    color:var(--amarelo);
+    font-variant-numeric:tabular-nums;
+    margin-left:4px;
+    font-size:15px;
+  }
+
+  /* Marca */
+  .logo{
+    text-align:center;
+    font:800 28px/1 'Baloo 2',sans-serif;
+    color:var(--marinho);
+    padding:14px 16px 4px;
+  }
+  .logo em{font-style:normal;color:var(--vermelho)}
+
+  /* Botões */
+  .btn{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    text-align:center;
+    text-decoration:none;
+    border:0;
+    cursor:pointer;
+    font-family:'Baloo 2',sans-serif;
+    font-weight:800;
+    font-size:20px;
+    line-height:1.15;
+    padding:15px 14px;
+    border-radius:16px;
+    background:var(--verde);
+    color:#fff;
+    box-shadow:0 5px 0 var(--verde-esc);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--verde-esc)}
+  .btn small{
+    font-family:'Nunito',sans-serif;
+    font-size:13px;
+    font-weight:700;
+    opacity:.96;
+    margin-top:3px;
+  }
+  .btn-sec{
+    background:#fff;
+    color:var(--marinho);
+    border:2px solid var(--marinho);
+    box-shadow:none;
+    font-size:18px;
+    padding:13px 12px;
+  }
+  .btn-sec:active{transform:translateY(1px);background:var(--azul-bg);box-shadow:none}
+  .link-simples{
+    display:block;
+    text-align:center;
+    margin:14px auto 0;
+    color:var(--marinho);
+    font-weight:800;
+    font-size:15.5px;
+    text-decoration:underline;
+    text-underline-offset:3px;
+    cursor:pointer;
+    background:none;
+    border:0;
+    padding:4px 8px;
+    font-family:inherit;
+  }
+
+  /* 1. Dobra principal */
+  .heroi{padding:10px 18px 26px;background:linear-gradient(180deg,#fff 0%,var(--creme) 100%)}
+  .pill-idade{
+    display:table;
+    margin:0 auto 10px;
+    background:#fff3c4;
+    border:1.5px solid #ebca63;
+    color:#6b4b00;
+    font-weight:800;
+    font-size:12.5px;
+    padding:4px 12px;
+    border-radius:99px;
+  }
+  .heroi h1{
+    font-size:27px;
+    font-weight:800;
+    text-align:center;
+    text-wrap:balance;
+    margin:0 auto;
+  }
+  .heroi h1 span{color:var(--vermelho)}
+  .heroi .lead{
+    text-align:center;
+    font-size:16px;
+    color:var(--cinza);
+    margin:10px auto 14px;
+    max-width:420px;
+  }
+  .poster{
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 8px 22px rgba(27,46,107,.16);
+    border:3px solid #fff;
+    background:#fff;
+  }
+  .poster img{width:100%;height:auto}
+  .lista-ok{
+    list-style:none;
+    padding:12px 14px;
+    margin:14px 0 16px;
+    background:#fff;
+    border:1.5px solid var(--borda);
+    border-radius:14px;
+    display:grid;
+    gap:8px;
+  }
+  .lista-ok li{
+    display:flex;
+    align-items:flex-start;
+    gap:9px;
+    font-size:15.5px;
+    line-height:1.35;
+  }
+  .lista-ok li i{font-style:normal;flex:none;font-size:17px}
+  .seguro{
+    text-align:center;
+    font-size:13.5px;
+    color:var(--cinza);
+    font-weight:700;
+    margin-top:12px;
+  }
+
+  /* 2. Comparação rápida (Caderno comum × Pequeno Museu) */
+  .vs{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:16px;
+  }
+  .vs-col{
+    border-radius:16px;
+    padding:14px 12px;
+    font-size:14.5px;
+    line-height:1.35;
+  }
+  .vs-col.nao{background:#f7f3f3;border:1.5px solid #e7d4d4;color:#5c4b4b}
+  .vs-col.sim{background:var(--verde-bg);border:2px solid #9ad9b0;color:#144424}
+  .vs-col h3{
+    font-size:16.5px;
+    margin-bottom:8px;
+    text-align:center;
+  }
+  .vs-col.nao h3{color:#8f3734}
+  .vs-col.sim h3{color:var(--verde-esc)}
+  .vs-col ul{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+  .vs-col li{display:flex;gap:6px;align-items:flex-start;font-weight:700}
+
+  .quatro{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:18px;
+  }
+  .quatro div{
+    background:var(--creme);
+    border:1.5px solid var(--borda);
+    border-radius:14px;
+    padding:12px 10px;
+    text-align:center;
+  }
+  .quatro i{font-style:normal;font-size:26px;display:block;margin-bottom:4px}
+  .quatro b{display:block;font:800 16px/1.15 'Baloo 2',sans-serif;color:var(--marinho)}
+  .quatro small{display:block;font-size:13.5px;color:var(--cinza);margin-top:4px;line-height:1.3}
+
+  /* 3. Veja por dentro + Esteira + Você imprime -> Ele pinta */
+  .dica-zoom{
+    text-align:center;
+    font-size:13.5px;
+    color:var(--marinho);
+    font-weight:800;
+    margin:14px 0 8px;
+  }
+  .esteira{overflow:hidden;margin:0 -18px;padding:4px 0 8px}
+  .esteira .trilho{display:flex;gap:12px;width:max-content;animation:corre 58s linear infinite}
+  .esteira:hover .trilho,.esteira:active .trilho{animation-play-state:paused}
+  .esteira img{
+    height:200px;
+    width:auto;
+    border-radius:12px;
+    border:1.5px solid var(--borda);
+    box-shadow:0 4px 12px rgba(27,46,107,.10);
+    cursor:zoom-in;
+    background:#fff;
+  }
+  @keyframes corre{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  .pares-tit{
+    text-align:center;
+    font:800 20px/1.2 'Baloo 2',sans-serif;
+    color:var(--marinho);
+    margin:24px 0 4px;
+  }
+  .pares{display:grid;gap:12px;margin-top:12px}
+  .par{
+    background:#fff;
+    border:1.5px solid var(--borda);
+    border-radius:16px;
+    padding:12px;
+  }
+  .par figcaption{text-align:center;margin-bottom:10px}
+  .par figcaption b{display:block;font:800 17px/1.15 'Baloo 2',sans-serif;color:var(--marinho)}
+  .par figcaption small{color:var(--cinza);font-size:13.5px;font-weight:600}
+  .dupla{
+    display:grid;
+    grid-template-columns:1fr 24px 1fr;
+    gap:6px;
+    align-items:center;
+  }
+  .dupla img{
+    width:100%;
+    aspect-ratio:3/4;
+    object-fit:cover;
+    border-radius:10px;
+    border:1px solid var(--borda);
+    cursor:zoom-in;
+    background:#fff;
+  }
+  .dupla i{font-style:normal;text-align:center;color:var(--marinho);font-size:19px;font-weight:900}
+  .dupla span{
+    display:block;
+    text-align:center;
+    font-weight:800;
+    font-size:13.5px;
+    margin-top:6px;
+    color:var(--cinza);
+  }
+  .dupla .ok{color:var(--verde-esc)}
+
+  .btn-ver100{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    margin-top:16px;
+    padding:13px 14px;
+    border-radius:14px;
+    border:2px dashed var(--marinho);
+    background:#fff;
+    color:var(--marinho);
+    font:800 16px 'Nunito',sans-serif;
+    cursor:pointer;
+  }
+  .btn-ver100:active{background:var(--azul-bg)}
+
+  /* 4. Como funciona em 3 passos */
+  .passos{display:grid;gap:12px;margin-top:18px}
+  .passo{
+    display:flex;
+    gap:14px;
+    align-items:center;
+    background:#fff;
+    border:1.5px solid var(--borda);
+    border-radius:16px;
+    padding:14px;
+  }
+  .passo .n{
+    flex:none;
+    width:56px;
+    height:56px;
+    border-radius:14px;
+    background:#fff3c4;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    line-height:1;
+  }
+  .passo .n small{font-size:10.5px;font-weight:900;color:var(--marinho);margin-top:3px;letter-spacing:.04em}
+  .passo b{display:block;font:800 18.5px/1.15 'Baloo 2',sans-serif;color:var(--marinho)}
+  .passo p{margin-top:3px;font-size:14.5px;color:var(--cinza);line-height:1.4}
+
+  .nota-idade{
+    margin-top:14px;
+    background:var(--azul-bg);
+    border:1.5px solid #cbd9fb;
+    border-radius:14px;
+    padding:12px 14px;
+    font-size:14.5px;
+    color:var(--marinho);
+    line-height:1.4;
+  }
+
+  /* 5. Depoimentos */
+  .depo-card{
+    background:var(--creme);
+    border:2px solid #f0d78c;
+    border-radius:18px;
+    padding:16px;
+    margin-top:16px;
+  }
+  .depo-card .aspas{
+    font:800 18.5px/1.28 'Baloo 2',sans-serif;
+    color:var(--marinho);
+    text-align:center;
+    margin-bottom:12px;
+  }
+  .depo-card img{width:100%;height:auto;border-radius:12px}
+  .depo-card .texto{
+    font-size:15px;
+    line-height:1.5;
+    margin-top:12px;
+    color:var(--tinta);
+    display:grid;
+    gap:8px;
+  }
+  .depo-card .quem{
+    margin-top:10px;
+    padding-top:10px;
+    border-top:1px dashed #e2cfa1;
+    font-weight:800;
+    font-size:14.5px;
+    color:var(--marinho);
+  }
+  .depo-card .quem small{display:block;font-weight:600;font-size:12.5px;color:var(--cinza);margin-top:2px}
+
+  .v-anna{
+    position:relative;
+    border-radius:12px;
+    overflow:hidden;
+    background:#b91c1c;
+    aspect-ratio:540/672;
+    cursor:pointer;
+  }
+  .v-anna video,.v-anna img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:0}
+  .v-anna button{
+    position:absolute;
+    left:50%;
+    top:12px;
+    transform:translateX(-50%);
+    border:0;
+    border-radius:99px;
+    background:rgba(20,24,40,.88);
+    color:#fff;
+    font:800 14.5px/1 'Nunito',sans-serif;
+    padding:11px 16px;
+    white-space:nowrap;
+    cursor:pointer;
+  }
+
+  .depos-prints{display:grid;gap:10px;margin-top:16px}
+  .depos-prints img{
+    width:100%;
+    height:auto;
+    border-radius:12px;
+    border:1px solid var(--borda);
+    box-shadow:0 4px 12px rgba(27,46,107,.08);
+  }
+  .fonte-nota{text-align:center;font-size:12.5px;color:var(--cinza);margin-top:8px}
+
+  /* 6. Carrossel de cenas em família */
+  .carro{position:relative;margin:16px -18px 0}
+  .carro .vagao{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding:0 18px 10px;
+    scrollbar-width:none;
+  }
+  .carro .vagao::-webkit-scrollbar{display:none}
+  .carro .card{
+    flex:none;
+    width:82%;
+    scroll-snap-align:center;
+    background:#fff;
+    border:1.5px solid var(--borda);
+    border-radius:16px;
+    overflow:hidden;
+  }
+  .carro .card img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .carro .card p{padding:12px 14px 14px;font-size:14.5px;text-align:center;color:var(--cinza)}
+  .carro .card p b{display:block;font:800 18px 'Baloo 2',sans-serif;color:var(--marinho);margin-bottom:2px}
+  .seta{
+    position:absolute;
+    top:36%;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:0;
+    background:rgba(27,46,107,.88);
+    color:#fff;
+    font-size:22px;
+    cursor:pointer;
+    z-index:2;
+    line-height:1;
+  }
+  .seta.esq{left:8px}
+  .seta.dir{right:8px}
+
+  .trio-fotos{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    margin-top:14px;
+  }
+  .trio-fotos img{
+    width:100%;
+    aspect-ratio:3/4;
+    object-fit:cover;
+    border-radius:10px;
+    border:1px solid var(--borda);
+  }
+  .ilustr{text-align:center;font-size:12px;color:var(--cinza);margin-top:6px}
+
+  /* 7. Grade dos 7 presentes extras (só no Completo) */
+  .aviso-so-completo{
+    display:table;
+    margin:10px auto 0;
+    background:#fff3c4;
+    color:#6b4b00;
+    font-weight:800;
+    font-size:13.5px;
+    padding:6px 12px;
+    border-radius:10px;
+    text-align:center;
+  }
+  .grade7{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:16px;
+  }
+  .bn{
+    background:#fff;
+    border:1.5px solid var(--borda);
+    border-radius:16px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    text-align:center;
+  }
+  .bn:first-child{grid-column:1 / 3}
+  .bn img{width:100%;aspect-ratio:5/4;object-fit:cover}
+  .bn:first-child img{aspect-ratio:3/2;object-position:50% 55%}
+  .bn .tx{flex:1;display:flex;flex-direction:column;padding:10px 10px 12px}
+  .bn .nb{font-size:12px;font-weight:900;color:var(--verde-esc);letter-spacing:.04em;text-transform:uppercase}
+  .bn h3{font-size:17px;margin-top:2px;text-wrap:balance}
+  .bn:first-child h3{font-size:21px}
+  .bn p{font-size:13.5px;color:var(--cinza);margin:5px 0 8px;line-height:1.35}
+  .bn .val{margin-top:auto;font-size:13.5px;font-weight:800}
+  .bn .val s{color:#8c95a6;font-weight:700;margin-right:4px}
+  .bn .val b{color:var(--verde-esc)}
+  .soma7{
+    margin-top:14px;
+    background:var(--verde-bg);
+    border:1.5px solid #a8deb9;
+    border-radius:12px;
+    padding:10px 12px;
+    text-align:center;
+    font-size:15px;
+    font-weight:700;
+    color:#144424;
+  }
+  .soma7 s{color:#6a7c70}
+  .soma7 b{color:var(--verde-esc)}
+
+  /* 8. Oferta e Planos */
+  .comp-planos{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:18px;
+    background:#fff;
+    border-radius:14px;
+    overflow:hidden;
+    border:1.5px solid var(--borda);
+    font-size:14px;
+  }
+  .comp-planos th,.comp-planos td{padding:10px 8px;border-bottom:1px solid #eee7d7;text-align:center}
+  .comp-planos th:first-child,.comp-planos td:first-child{text-align:left;padding-left:12px;font-weight:700}
+  .comp-planos thead th{background:var(--marinho);color:#fff;font:800 14px 'Baloo 2',sans-serif}
+  .comp-planos thead th.dest{background:#d9a60f;color:#2b1f00}
+  .comp-planos tbody tr:last-child td{border-bottom:0}
+  .comp-planos .ok{color:var(--verde-esc);font-weight:900;font-size:16px}
+  .comp-planos .no{color:#9ca4b3;font-weight:800}
+
+  .plano{
+    background:#fff;
+    border-radius:20px;
+    padding:18px 16px;
+    position:relative;
+    margin-top:20px;
+  }
+  .plano.basico{
+    border:2px solid #cbd3e3;
+  }
+  .plano.basico .tag-p{
+    display:inline-block;
+    background:var(--azul-bg);
+    color:var(--marinho);
+    font-weight:900;
+    font-size:11.5px;
+    letter-spacing:.05em;
+    padding:4px 10px;
+    border-radius:99px;
+  }
+  .plano.basico h3{font-size:24px;margin-top:6px}
+  .plano.basico ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:7px}
+  .plano.basico li{display:flex;gap:8px;align-items:flex-start;font-size:15px}
+  .plano.basico li.nao{color:#7f8899}
+  .plano.basico li i{font-style:normal;flex:none}
+  .dica-passaporte{
+    margin-top:10px;
+    font-size:13px;
+    color:var(--cinza);
+    background:#f7f8fb;
+    border-radius:10px;
+    padding:8px 10px;
+    line-height:1.35;
+  }
+
+  .plano.completo{
+    margin-top:32px;
+    border:3.5px solid var(--amarelo);
+    box-shadow:0 12px 30px rgba(27,46,107,.16);
+    padding-top:28px;
+  }
+  .selo-top{
+    position:absolute;
+    top:-16px;
+    left:50%;
+    transform:translateX(-50%);
+    background:var(--vermelho);
+    color:#fff;
+    font:800 14.5px 'Baloo 2',sans-serif;
+    letter-spacing:.04em;
+    padding:6px 18px;
+    border-radius:99px;
+    border:2px solid #fff;
+    white-space:nowrap;
+    box-shadow:0 4px 10px rgba(217,59,53,.35);
+  }
+  .plano.completo h3{font-size:28px;text-align:center}
+  .plano.completo .sub-c{
+    text-align:center;
+    font-size:14.5px;
+    font-weight:800;
+    color:var(--verde-esc);
+    margin-top:4px;
+  }
+  .box-capa{
+    margin-top:14px;
+    border:1.5px solid var(--borda);
+    border-radius:14px;
+    overflow:hidden;
+    background:var(--creme);
+    text-align:center;
+    padding-bottom:10px;
+  }
+  .box-capa img{width:100%;height:auto}
+  .box-capa b{display:block;font-size:16.5px;color:var(--marinho);margin:8px 10px 2px}
+  .box-capa span{font-size:14px;color:var(--verde-esc);font-weight:800}
+
+  .vip-box{
+    margin-top:14px;
+    background:#fff9e0;
+    border:2px solid #e0b324;
+    border-radius:16px;
+    padding:12px 10px;
+  }
+  .vip-tit{
+    text-align:center;
+    font:800 17px/1.15 'Baloo 2',sans-serif;
+    color:#6b4b00;
+  }
+  .vip-sub{
+    text-align:center;
+    font-size:12.5px;
+    font-weight:800;
+    color:#7a5800;
+    margin:2px 0 10px;
+  }
+  .vip-grade{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+  }
+  .vip-item{
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    text-align:center;
+    border:1px solid #ecd996;
+    display:flex;
+    flex-direction:column;
+  }
+  .vip-item img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .vip-item .vc{padding:7px 7px 9px;display:flex;flex-direction:column;flex:1}
+  .vip-item b{font-size:13.5px;color:var(--marinho);line-height:1.2}
+  .vip-item p{font-size:12px;color:var(--cinza);line-height:1.3;margin:3px 0 6px}
+  .vip-item em{margin-top:auto;font-style:normal;font-size:12px;font-weight:900;color:var(--verde-esc)}
+  .vip-item em s{color:#8c95a6;font-weight:700;margin-right:3px}
+
+  .conta-final{
+    margin-top:12px;
+    padding:10px;
+    background:#fff;
+    border-radius:10px;
+    border:1px dashed #c9980c;
+    font-size:13.5px;
+    text-align:center;
+    color:#4c3800;
+    line-height:1.4;
+  }
+  .conta-final s{color:#8a7230}
+
+  .preco-bloco{text-align:center;margin:16px 0 14px}
+  .preco-bloco .de{font-size:14.5px;font-weight:700;color:var(--cinza)}
+  .preco-bloco .de s{color:#8c95a6}
+  .preco-bloco .valor{
+    font:800 50px/1 'Baloo 2',sans-serif;
+    color:var(--verde-esc);
+    margin:2px 0;
+  }
+  .preco-bloco .valor.bas{font-size:40px;color:var(--marinho)}
+  .preco-bloco .info{font-size:13.5px;font-weight:700;color:var(--cinza)}
+
+  .aviso-pdf{
+    text-align:center;
+    font-size:13px;
+    color:var(--cinza);
+    margin-top:10px;
+    line-height:1.4;
+  }
+
+  /* Garantia */
+  .garantia-box{
+    margin-top:18px;
+    background:var(--verde-bg);
+    border:2px solid #9ad9b0;
+    border-radius:16px;
+    padding:16px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .garantia-box .esc{font-size:38px;line-height:1;flex:none}
+  .garantia-box h4{font-size:19px;color:var(--verde-esc)}
+  .garantia-box p{font-size:14.5px;color:#174728;margin-top:3px;line-height:1.4}
+
+  /* 9. FAQ */
+  .faq details{
+    background:#fff;
+    border:1.5px solid var(--borda);
+    border-radius:14px;
+    padding:13px 15px;
+    margin-top:10px;
+  }
+  .faq summary{
+    font-weight:800;
+    font-size:16px;
+    color:var(--marinho);
+    cursor:pointer;
+    list-style:none;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:22px;font-weight:800;color:var(--vermelho);line-height:1;flex:none}
+  .faq details[open] summary::after{content:"−"}
+  .faq details p{margin-top:9px;font-size:15px;color:var(--cinza);line-height:1.45}
+
+  /* Rodapé */
+  footer{
+    background:var(--marinho-esc);
+    color:#cbd3e6;
+    font-size:12.5px;
+    line-height:1.5;
+    padding:24px 18px 98px;
+    text-align:center;
+    display:grid;
+    gap:10px;
+  }
+  footer b{color:#fff}
+  footer a{color:#e6ecf8;text-decoration:underline}
+
+  /* Barra fixa inferior */
+  .fixo{
+    position:fixed;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:0;
+    width:min(480px,100%);
+    background:var(--marinho-esc);
+    padding:9px 14px 12px;
+    z-index:20;
+    box-shadow:0 -4px 16px rgba(0,0,0,.22);
+    transition:opacity .25s ease, transform .25s ease;
+  }
+  .fixo.some{opacity:0;pointer-events:none;transform:translate(-50%,100%)}
+  .fixo .f-top{text-align:center;color:#e6ecf8;font-size:12.5px;font-weight:700;margin-bottom:6px}
+  .fixo .f-top b{color:var(--amarelo);font-variant-numeric:tabular-nums}
+  .fixo a{
+    display:block;
+    text-align:center;
+    background:var(--verde);
+    color:#fff;
+    text-decoration:none;
+    font:800 16.5px 'Baloo 2',sans-serif;
+    padding:11px 12px;
+    border-radius:10px;
+    letter-spacing:.02em;
+  }
+
+  /* Modal Zoom */
+  html.modal-on,html.modal-on body{overflow:hidden}
+  .zoom{
+    position:fixed;
+    inset:0;
+    z-index:300;
+    background:rgba(18,26,48,.92);
+    display:none;
+    overflow-y:auto;
+    padding:16px 12px 22px;
+  }
+  .zoom.on{display:flex}
+  .zoom .zc{margin:auto;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%}
+  .zoom .quadro{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+  .zoom img{
+    display:block;
+    max-width:100%;
+    max-height:calc(100dvh - 210px);
+    border-radius:10px;
+    background:#fff;
+  }
+  @media (orientation:portrait) and (max-width:700px){
+    .zoom img.larga{
+      height:min(calc((200vw - 48px) * .7064), calc(100dvh - 220px));
+      width:auto;max-width:none;max-height:none;
+    }
+  }
+  .zoom .nome{color:#fff;font:800 20px/1.2 'Baloo 2',sans-serif;text-align:center}
+  .zoom .arraste{color:#dbe4ff;font-size:14px;font-weight:700}
+  .zoom .fechar{
+    background:#fff;
+    color:var(--marinho);
+    border:0;
+    border-radius:99px;
+    padding:12px 28px;
+    font:800 16px 'Nunito',sans-serif;
+    cursor:pointer;
+  }
+
+  /* Modal das 100 obras com busca e filtros */
+  .m100{
+    position:fixed;
+    inset:0;
+    z-index:260;
+    background:rgba(18,26,48,.68);
+    display:none;
+    align-items:flex-end;
+    justify-content:center;
+  }
+  .m100.on{display:flex}
+  @media(min-width:600px){.m100{align-items:center}}
+  .m100-caixa{
+    background:var(--creme);
+    width:100%;
+    max-width:520px;
+    height:92dvh;
+    border-radius:20px 20px 0 0;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 -8px 30px rgba(0,0,0,.3);
+  }
+  @media(min-width:600px){.m100-caixa{border-radius:20px;height:88dvh}}
+  .m100-topo{
+    padding:12px 14px 10px;
+    border-bottom:1px solid var(--borda);
+    background:#fff;
+  }
+  .m100-linha1{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .m100-linha1 b{font:800 20px 'Baloo 2',sans-serif;color:var(--marinho)}
+  .m100-x{
+    border:0;
+    background:var(--marinho);
+    color:#fff;
+    width:36px;height:36px;
+    border-radius:50%;
+    font-size:18px;
+    cursor:pointer;
+    flex:none;
+  }
+  .m100-busca{
+    width:100%;
+    margin-top:8px;
+    padding:10px 12px;
+    border-radius:10px;
+    border:1.5px solid #cbd3e3;
+    font:600 15px 'Nunito',sans-serif;
+    color:var(--tinta);
+  }
+  .m100-filtros{
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    padding-top:8px;
+    scrollbar-width:none;
+  }
+  .m100-filtros::-webkit-scrollbar{display:none}
+  .m100-filtros button{
+    flex:none;
+    border:1.5px solid var(--marinho);
+    background:#fff;
+    color:var(--marinho);
+    font:800 13px 'Nunito',sans-serif;
+    padding:6px 12px;
+    border-radius:99px;
+    cursor:pointer;
+  }
+  .m100-filtros button.ativo{background:var(--marinho);color:#fff}
+  .m100-corpo{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px}
+  .m100-qtd{font-size:13px;font-weight:800;color:var(--cinza);margin-bottom:8px;text-align:center}
+  .g3c{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px}
+  .g3c figure{margin:0}
+  .g3c img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:1px solid var(--borda);background:#fff}
+  .g3c figcaption{font-size:12px;line-height:1.25;text-align:center;margin-top:4px;color:var(--marinho);font-weight:700}
+  .g3c figcaption small{display:block;font-weight:600;color:var(--cinza);font-size:11px;margin-top:1px}
+  .m100-pe{padding:10px 14px 14px;border-top:1px solid var(--borda);background:#fff}
+
+  /* Modal Roleta */
+  #rl-veu{position:fixed;inset:0;background:rgba(18,26,48,.68);z-index:9996;display:none}
+  #roleta{
+    position:fixed;left:12px;right:12px;top:50%;transform:translateY(-50%);
+    max-width:420px;margin:0 auto;
+    background:var(--creme);border:3px solid var(--amarelo);border-radius:20px;
+    padding:18px 16px 14px;z-index:9997;display:none;text-align:center;
+    max-height:calc(100dvh - 24px);overflow:auto;
+    box-shadow:0 12px 40px rgba(0,0,0,.35);
+  }
+  #roleta.on,#rl-veu.on{display:block}
+  #roleta .rl-x{position:absolute;right:6px;top:2px;font-size:28px;color:var(--cinza);background:none;border:0;padding:4px 10px;cursor:pointer}
+  #roleta .rl-k{display:inline-block;background:var(--vermelho);color:#fff;font-weight:900;font-size:11.5px;letter-spacing:.08em;padding:5px 12px;border-radius:99px}
+  #roleta h2{font-size:24px;margin:10px 0 6px}
+  #roleta .rl-sub{font-size:15px;line-height:1.45;margin:0 0 18px;color:var(--tinta)}
+  #roleta .rl-dest{background:var(--amarelo);color:var(--marinho);font-weight:800;padding:1px 7px;border-radius:6px;white-space:nowrap}
+  #roleta .rl-roda{position:relative;width:254px;height:254px;margin:0 auto 18px}
+  #roleta canvas{width:254px;height:254px;display:block;border-radius:50%;box-shadow:0 0 0 6px var(--marinho),0 0 0 9px var(--amarelo),0 8px 20px rgba(0,0,0,.22)}
+  #roleta .rl-seta{position:absolute;left:50%;top:-14px;margin-left:-14px;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid var(--vermelho);z-index:2}
+  #roleta .rl-meio{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--amarelo);border:4px solid #fff;color:var(--marinho);font:800 14.5px 'Baloo 2',sans-serif;cursor:pointer;z-index:2;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+  #roleta .rl-btn{display:block;width:100%;border:0;cursor:pointer;background:var(--amarelo);color:var(--tinta);font:800 19px 'Baloo 2',sans-serif;padding:13px;border-radius:14px;box-shadow:0 4px 0 var(--amarelo-esc);text-decoration:none}
+  #roleta .rl-btn[disabled]{opacity:.55;cursor:default}
+  #roleta .rl-premio{display:none}
+  #roleta.ganhou .rl-giro{display:none}
+  #roleta.ganhou .rl-premio{display:block}
+  #roleta .rl-fogos{font-size:32px;margin:2px 0 4px}
+  #roleta .rl-capa{display:block;width:100%;max-width:240px;margin:6px auto 10px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+  #roleta .rl-leva{font-size:14px;text-align:left;margin:6px auto 10px;max-width:290px;padding:0;list-style:none;display:grid;gap:4px}
+  #roleta .rl-preco{margin:6px 0 6px;color:var(--cinza);font-size:14.5px}
+  #roleta .rl-preco b{display:block;font:800 42px/1 'Baloo 2',sans-serif;color:var(--verde-esc);margin:2px 0}
+  #roleta .rl-ok{background:var(--verde);color:#fff;box-shadow:0 4px 0 var(--verde-esc);margin-top:6px}
+  #roleta .rl-mini{font-size:12.5px;color:var(--cinza);margin-top:8px}
+  #roleta .rl-nao{display:inline-block;margin-top:10px;font-size:13.5px;color:var(--cinza);text-decoration:underline}
+
+  /* Modal Downsell (Primeira Sala R$ 19,90) */
+  #dw-veu{position:fixed;inset:0;background:rgba(18,26,48,.65);z-index:9998;display:none}
+  #dw-jan{
+    position:fixed;left:14px;right:14px;top:50%;transform:translateY(-50%);
+    max-width:420px;margin:0 auto;
+    background:var(--creme);border:3px solid var(--amarelo);border-radius:20px;
+    padding:20px 16px 14px;max-height:calc(100dvh - 28px);overflow-y:auto;
+    box-shadow:0 12px 40px rgba(0,0,0,.3);text-align:center;z-index:9999;display:none;
+  }
+  #dw-jan .dw-x{position:absolute;right:8px;top:4px;font-size:28px;color:var(--cinza);background:none;border:0;padding:4px 10px;cursor:pointer}
+  #dw-jan .dw-k{display:inline-block;background:var(--vermelho);color:#fff;font-weight:900;font-size:11.5px;letter-spacing:.08em;padding:5px 12px;border-radius:99px}
+  #dw-jan h2{font-size:25px;margin:10px 0 6px}
+  #dw-jan .dw-sub{font-size:15.5px;margin:0 0 12px;color:var(--tinta)}
+  #dw-jan .dw-capa{display:block;width:100%;max-width:260px;height:auto;margin:0 auto 10px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+  #dw-jan .dw-preco{font-size:13.5px;color:var(--cinza);font-weight:700}
+  #dw-jan .dw-preco b{display:block;font:800 34px/1.1 'Baloo 2',sans-serif;color:var(--marinho)}
+  #dw-jan .dw-btn{display:block;background:var(--amarelo);color:var(--tinta);font:800 19px 'Baloo 2',sans-serif;padding:13px;border-radius:14px;margin:12px 0 8px;text-decoration:none;box-shadow:0 4px 0 var(--amarelo-esc)}
+  #dw-jan .dw-mini{font-size:12.5px;color:var(--cinza)}
+  #dw-jan .dw-nao{display:inline-block;margin-top:10px;font-size:13.5px;color:var(--cinza);text-decoration:underline;background:none;border:0;cursor:pointer;font-family:inherit}
+</style>
+
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+var pmx;try{pmx=localStorage.getItem('pm_xid');if(!pmx){pmx=(Date.now().toString(36)+Math.random().toString(36).slice(2,10));localStorage.setItem('pm_xid',pmx)}}catch(e){}
+fbq('init','1594731912694886',pmx?{external_id:pmx}:{});fbq('track','PageView');
+</script>
+</head>
+<body>
+<div class="pagina">
+
+  <!-- Barra superior -->
+  <div class="topo-barra">⏰ Oferta de hoje acaba em <b class="conta-h">--:--:--</b></div>
+
+  <!-- Marca -->
+  <div class="logo">Pequeno <em>Museu</em></div>
+
+  <!-- 1. Dobra principal -->
+  <section class="heroi">
+    <div class="pill-idade">🖍️ PDF PARA IMPRIMIR · 4 A 10 ANOS</div>
+    <h1>Seu filho pinta <span>100 quadros famosos</span> pelos números e aprende a história de cada um</h1>
+    <p class="lead">É tipo um livro de colorir, só que muito melhor: cada número mostra a cor certa e do lado vem a história real do artista.</p>
+
+    <div class="poster">
+      <img src="img/poster-topo.jpg?v=3" alt="100 obras-primas: fichas para colorir e imprimir" fetchpriority="high">
+    </div>
+
+    <ul class="lista-ok">
+      <li><i>📩</i><span><b>Chega na hora no seu e-mail</b> (não vai pelo correio)</span></li>
+      <li><i>🖨️</i><span><b>Imprime em casa</b> em folha A4 quantas vezes quiser</span></li>
+      <li><i>📵</i><span><b>Atividade sem celular</b> para fazer sozinho ou em família</span></li>
+    </ul>
+
+    <a class="btn" href="#a-oferta">
+      Ver os preços e escolher 👉
+      <small>Planos a partir de R$ 37 · Pagamento único</small>
+    </a>
+    <button type="button" class="link-simples js-abre100">👀 Ver as 100 páginas antes de comprar</button>
+    <div class="seguro">🔒 Pix ou cartão · 7 dias de garantia</div>
+  </section>
+
+  <!-- 2. Comparação rápida -->
+  <section>
+    <span class="etiqueta-sec">Entenda em 5 segundos</span>
+    <h2 class="titulo">Por que é melhor que um caderno de colorir comum?</h2>
+
+    <div class="vs">
+      <div class="vs-col nao">
+        <h3>Caderno comum</h3>
+        <ul>
+          <li><span>❌</span><span>Só pinta e pronto</span></li>
+          <li><span>❌</span><span>Não ensina nada novo</span></li>
+          <li><span>❌</span><span>Errou a folha, acabou</span></li>
+        </ul>
+      </div>
+      <div class="vs-col sim">
+        <h3>Pequeno Museu</h3>
+        <ul>
+          <li><span>✅</span><span>100 quadros famosos</span></li>
+          <li><span>✅</span><span>História e curiosidades</span></li>
+          <li><span>✅</span><span>Errou? Imprime de novo!</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="quatro">
+      <div><i>🖍️</i><b>Pinta pelos números</b><small>Cada número é uma cor. Ninguém precisa saber desenhar.</small></div>
+      <div><i>📖</i><b>Aprende brincando</b><small>Quadro original, foto do artista e 3 curiosidades curtas.</small></div>
+      <div><i>🌎</i><b>Brasil e mundo</b><small>Leonardo, Van Gogh, Monet, Almeida Júnior e muito mais.</small></div>
+      <div><i>🖨️</i><b>Usa para sempre</b><small>Fica salvo no seu celular ou PC para imprimir quando quiser.</small></div>
+    </div>
+  </section>
+
+  <!-- 3. Por dentro -->
+  <section class="bg-creme" id="as100">
+    <span class="etiqueta-sec am">Olha por dentro</span>
+    <h2 class="titulo">Como são as <em>100 páginas</em> de verdade</h2>
+    <p class="titulo-sub">Você recebe o desenho em branco com números. Do lado vem o quadro original, as cores sugeridas e a história.</p>
+
+    <p class="dica-zoom">👆 Toque em qualquer obra para dar zoom</p>
+    <div class="esteira"><div class="trilho">
+      <img loading="lazy" src="img/trilho/02-mona-lisa.jpg" data-grande="img/paginas/02-mona-lisa.jpg" alt="Mona Lisa">
+      <img loading="lazy" src="img/trilho/01-noite-estrelada.jpg" data-grande="img/paginas/01-noite-estrelada.jpg" alt="A Noite Estrelada">
+      <img loading="lazy" src="img/trilho/04-girassois.jpg" data-grande="img/paginas/04-girassois.jpg" alt="Os Girassóis">
+      <img loading="lazy" src="img/trilho/06-caipira-picando-fumo.jpg" data-grande="img/paginas/06-caipira-picando-fumo.jpg" alt="Caipira Picando Fumo">
+      <img loading="lazy" src="img/trilho/03-grande-onda.jpg" data-grande="img/paginas/03-grande-onda.jpg" alt="A Grande Onda">
+      <img loading="lazy" src="img/trilho/07-frutas-do-brasil.jpg" data-grande="img/paginas/07-frutas-do-brasil.jpg" alt="Frutas de Eckhout">
+      <img loading="lazy" src="img/trilho/09-independencia-ou-morte.jpg" data-grande="img/paginas/09-independencia-ou-morte.jpg" alt="Independência ou Morte">
+      <img loading="lazy" src="img/trilho/05-ponte-japonesa.jpg" data-grande="img/paginas/05-ponte-japonesa.jpg" alt="A Ponte Japonesa">
+      <img loading="lazy" src="img/trilho/10-floresta-virgem.jpg" data-grande="img/paginas/10-floresta-virgem.jpg" alt="Floresta Virgem">
+      <img loading="lazy" src="img/trilho/08-paisagem-de-pernambuco.jpg" data-grande="img/paginas/08-paisagem-de-pernambuco.jpg" alt="Paisagem de Pernambuco">
+    </div></div>
+
+    <div class="pares-tit">Antes e depois de pintar:</div>
+    <div class="pares">
+      <figure class="par">
+        <figcaption><b>A Noite Estrelada</b><small>Vincent van Gogh</small></figcaption>
+        <div class="dupla">
+          <div><img src="img/pb/d/01-noite-estrelada.jpg" alt="A Noite Estrelada para colorir" loading="lazy"><span>Você imprime</span></div>
+          <i>➜</i>
+          <div><img src="img/pb/g/01-noite-estrelada.jpg" alt="A Noite Estrelada pintada" loading="lazy"><span class="ok">Ele pinta</span></div>
+        </div>
+      </figure>
+
+      <figure class="par">
+        <figcaption><b>Mona Lisa</b><small>Leonardo da Vinci</small></figcaption>
+        <div class="dupla">
+          <div><img src="img/pb/d/02-mona-lisa.jpg" alt="Mona Lisa para colorir" loading="lazy"><span>Você imprime</span></div>
+          <i>➜</i>
+          <div><img src="img/pb/g/02-mona-lisa.jpg" alt="Mona Lisa pintada" loading="lazy"><span class="ok">Ele pinta</span></div>
+        </div>
+      </figure>
+
+      <figure class="par">
+        <figcaption><b>A Vaca Amarela</b><small>Franz Marc</small></figcaption>
+        <div class="dupla">
+          <div><img src="img/pb/d/61-vaca-amarela.jpg" alt="A Vaca Amarela para colorir" loading="lazy"><span>Você imprime</span></div>
+          <i>➜</i>
+          <div><img src="img/pb/g/61-vaca-amarela.jpg" alt="A Vaca Amarela pintada" loading="lazy"><span class="ok">Ele pinta</span></div>
+        </div>
+      </figure>
+
+      <figure class="par">
+        <figcaption><b>Independência ou Morte!</b><small>Pedro Américo</small></figcaption>
+        <div class="dupla">
+          <div><img src="img/pb/d/09-independencia-ou-morte.jpg" alt="Independência ou Morte para colorir" loading="lazy"><span>Você imprime</span></div>
+          <i>➜</i>
+          <div><img src="img/pb/g/09-independencia-ou-morte.jpg" alt="Independência ou Morte pintada" loading="lazy"><span class="ok">Ele pinta</span></div>
+        </div>
+      </figure>
+    </div>
+
+    <button type="button" class="btn-ver100 js-abre100">🔎 Ver todas as 100 obras (com busca)</button>
+  </section>
+
+  <!-- 4. Como funciona em 3 passos -->
+  <section>
+    <span class="etiqueta-sec">Super simples</span>
+    <h2 class="titulo">Como funciona em 3 passos</h2>
+    <div class="passos">
+      <div class="passo">
+        <div class="n">💳<small>PASSO 1</small></div>
+        <div><b>Você escolhe e paga</b><p>Pix ou cartão, uma única vez. Não existe mensalidade.</p></div>
+      </div>
+      <div class="passo">
+        <div class="n">📩<small>PASSO 2</small></div>
+        <div><b>Chega no seu e-mail</b><p>Logo depois do pagamento, você baixa o PDF. Nada vai pelo correio.</p></div>
+      </div>
+      <div class="passo">
+        <div class="n">🖨️<small>PASSO 3</small></div>
+        <div><b>Imprime e pinta</b><p>Em folha A4 comum, em casa ou na papelaria. Cada número indica uma cor.</p></div>
+      </div>
+    </div>
+    <div class="nota-idade">
+      🧒 <b>Funciona para idades diferentes?</b> Sim! De <b>4 a 6 anos</b>, a criança pinta pelos números com ajuda. De <b>7 a 10 anos</b>, pinta sozinha e já lê as histórias dos artistas.
+    </div>
+  </section>
+
+  <!-- 5. Provas sociais (sem duplicar prints!) -->
+  <section class="bg-creme">
+    <span class="etiqueta-sec vd">Quem já usa</span>
+    <h2 class="titulo">Mães e professoras que <em>aprovaram</em></h2>
+    <p class="titulo-sub">Fotos, vídeo e comentários reais de quem já comprou</p>
+
+    <div class="depo-card">
+      <p class="aspas">“Confesso que fiquei desconfiada, mas minutos depois já estava no meu e-mail e WhatsApp.”</p>
+      <img src="img/depo-vanessa.jpg" alt="Foto enviada pela cliente Vanessa com quatro obras pintadas" loading="lazy" width="640" height="802">
+      <div class="texto">
+        <p>“Sou professora do Ensino Fundamental I, em Brasília-DF, e com certeza esse material vai me ajudar.”</p>
+        <p>“Meu filho é autista nível I de suporte, e ter a legenda com as cores sugeridas ajudou demais. É realmente conhecer grandes artistas brincando.”</p>
+      </div>
+      <div class="quem">Vanessa · Professora e mãe (Brasília-DF)<small>Comentário real no Instagram @pequenomuseu.online, publicado com autorização</small></div>
+    </div>
+
+    <div class="depo-card">
+      <p class="aspas">“Parece só uma brincadeira de colorir, mas vai muito além disso.”</p>
+      <div class="v-anna" id="v-anna">
+        <img src="img/depo-anna.webp" alt="Pasta vermelha escrita à mão Pequeno Museu" loading="lazy" width="540" height="672">
+        <video playsinline muted preload="none" width="540" height="672" data-src="img/depo-anna.mp4" aria-label="Vídeo da criança mostrando as obras que pintou"></video>
+        <button type="button">🔊 Toque para ouvir</button>
+      </div>
+      <div class="texto">
+        <p>“Temos conversado sobre os artistas e isso despertou o interesse das crianças, aguçando o olhar para a Arte.”</p>
+      </div>
+      <div class="quem">Anna · Mãe<small>Vídeo e mensagem reais no Instagram, publicados com autorização</small></div>
+    </div>
+
+    <div class="depos-prints">
+      <img src="img/depo-1.jpg" alt="Comentário: Acabei de comprar e já recebi. Amei o material." loading="lazy" width="1170" height="228">
+      <img src="img/depo-2.jpg" alt="Comentário: Comprei e amei." loading="lazy" width="1170" height="118">
+      <img src="img/depo-3.jpg" alt="Comentário: Meu irmão adorou, muito bom." loading="lazy" width="1170" height="132">
+    </div>
+    <p class="fonte-nota">Prints reais de comentários no Instagram @pequenomuseu.online</p>
+  </section>
+
+  <!-- 6. Onde usar -->
+  <section>
+    <span class="etiqueta-sec">Menos tela</span>
+    <h2 class="titulo">Perfeito para trocar <em>o celular</em> por lápis de cor</h2>
+
+    <div class="carro" data-carro>
+      <button type="button" class="seta esq" aria-label="Anterior">‹</button>
+      <div class="vagao">
+        <div class="card"><img src="img/familia-1.jpg" alt="Pai e filha pintando juntos" loading="lazy"><p><b>Depois do jantar</b>Um momento calmo antes de dormir, pintando e conversando.</p></div>
+        <div class="card"><img src="img/familia-2.jpg" alt="Avó e netos pintando" loading="lazy"><p><b>Casa da vovó</b>Atividade pronta na gaveta quando os netos chegam.</p></div>
+        <div class="card"><img src="img/familia-3.jpg" alt="Sala de aula pintando obras" loading="lazy"><p><b>Na escola</b>Imprime uma folha para cada aluno da turma.</p></div>
+        <div class="card"><img src="img/familia-4.jpg" alt="Irmãos pintando na mesma mesa" loading="lazy"><p><b>Irmãos juntos</b>O pequeno e o mais velho pintando lado a lado, sem briga.</p></div>
+        <div class="card"><img src="img/familia-5.jpg" alt="Dia chuvoso em casa" loading="lazy"><p><b>Dia de chuva</b>Não dá para sair? A tarde em casa vira um ateliê.</p></div>
+      </div>
+      <button type="button" class="seta dir" aria-label="Próximo">›</button>
+    </div>
+
+    <div class="trio-fotos">
+      <img src="img/descubra-1.jpg?v=2811" alt="Criança com Os Girassóis pintado" loading="lazy">
+      <img src="img/descubra-2.jpg?v=2811" alt="Criança com A Grande Onda pintada" loading="lazy">
+      <img src="img/descubra-3.jpg?v=2811" alt="Criança com Mona Lisa pintada" loading="lazy">
+    </div>
+    <p class="ilustr">Imagens ilustrativas</p>
+  </section>
+
+  <!-- 7. Os 7 presentes extras (deixa claro que é SÓ no Museu Completo!) -->
+  <section class="bg-creme">
+    <span class="etiqueta-sec am">Presentes do Museu Completo</span>
+    <h2 class="titulo"><em>7 bônus</em> que vão de graça no Museu Completo</h2>
+    <p class="aviso-so-completo">⚠️ Não vêm no plano Básico (R$ 37). São liberados só no Completo (R$ 67).</p>
+
+    <div class="grade7">
+      <div class="bn">
+        <img src="img/bonus-1.jpg" alt="7 Dias de Pequeno Artista" loading="lazy">
+        <div class="tx">
+          <span class="nb">Bônus 1</span>
+          <h3>7 Dias de Pequeno Artista</h3>
+          <p>1 desenho e 1 missão fácil por dia para começar hoje mesmo sem precisar pensar no que fazer.</p>
+          <div class="val"><s>R$ 37</s> <b>Incluso no Completo</b></div>
+        </div>
+      </div>
+
+      <div class="bn">
+        <img src="img/bonus-2.jpg" alt="Caça aos Detalhes" loading="lazy">
+        <div class="tx">
+          <span class="nb">Bônus 2</span>
+          <h3>Caça aos Detalhes</h3>
+          <p>30 missões de achar coisas escondidas dentro dos quadros.</p>
+          <div class="val"><s>R$ 37</s> <b>Grátis</b></div>
+        </div>
+      </div>
+
+      <div class="bn">
+        <img src="img/bonus-3.jpg" alt="Minha Primeira Exposição" loading="lazy">
+        <div class="tx">
+          <span class="nb">Bônus 3</span>
+          <h3>Minha Primeira Exposição</h3>
+          <p>Convite, plaquinhas e diploma para montar um museu na sala.</p>
+          <div class="val"><s>R$ 27</s> <b>Grátis</b></div>
+        </div>
+      </div>
+
+      <div class="bn">
+        <img src="img/bonus-4.jpg" alt="Um Artista por Semana" loading="lazy">
+        <div class="tx">
+          <span class="nb">Bônus 4</span>
+          <h3>Um Artista por Semana</h3>
+          <p>Calendário pronto com 1 quadro para cada semana do ano.</p>
+          <div class="val"><s>R$ 27</s> <b>Grátis</b></div>
+        </div>
+      </div>
+
+      <div class="bn">
+        <img src="img/bonus-5.jpg" alt="Quebra-cabeça das Obras" loading="lazy">
+        <div class="tx">
+          <span class="nb">Bônus 5</span>
+          <h3>Quebra-cabeça das Obras</h3>
+          <p>10 quadros para recortar e montar (de 12 a 24 peças).</p>
+          <div class="val"><s>R$ 27</s> <b>Grátis</b></div>
+        </div>
+      </div>
+
+      <div class="bn">
+        <img src="img/bonus-6.jpg" alt="Medalhas do Pequeno Artista" loading="lazy">
+        <div class="tx">
+          <span class="nb">Bônus 6</span>
+          <h3>Medalhas do Pequeno Artista</h3>
+          <p>10 medalhas com fita para comemorar cada quadro pintado.</p>
+          <div class="val"><s>R$ 19</s> <b>Grátis</b></div>
+        </div>
+      </div>
+
+      <div class="bn">
+        <img src="img/bonus-7.jpg" alt="Boina de Pintor de Papel" loading="lazy">
+        <div class="tx">
+          <span class="nb">Bônus 7</span>
+          <h3>Boina de Pintor de Papel</h3>
+          <p>Chapéu azul de artista para recortar, colar e usar pintando.</p>
+          <div class="val"><s>R$ 19</s> <b>Grátis</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="soma7">Separados, esses 7 extras custariam <s>R$ 193</s>. No Museu Completo, você leva os 7 <b>sem pagar nada a mais</b>.</div>
+  </section>
+
+  <!-- 8. Oferta e Escolha do Plano -->
+  <section id="a-oferta">
+    <span class="etiqueta-sec vd">Escolha o seu</span>
+    <h2 class="titulo">Qual você prefere?</h2>
+    <p class="titulo-sub">Pagamento único (sem mensalidade). Compare rapidinho:</p>
+
+    <table class="comp-planos" aria-label="Comparação entre os planos">
+      <thead>
+        <tr>
+          <th>O que vem no PDF</th>
+          <th>Básico<br>R$ 37</th>
+          <th class="dest">Completo<br>R$ 67</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>100 quadros + histórias</td>
+          <td class="ok">✅</td>
+          <td class="ok">✅</td>
+        </tr>
+        <tr>
+          <td>7 bônus (medalhas, boina, jogos…)</td>
+          <td class="no">—</td>
+          <td class="ok">✅</td>
+        </tr>
+        <tr>
+          <td>4 extras VIP (Pinte Junto, Passaporte, Livro e Presente)</td>
+          <td class="no">—</td>
+          <td class="ok">✅</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div id="oferta">
+      <!-- Plano Básico -->
+      <div class="plano basico">
+        <span class="tag-p">OPÇÃO 1 · SÓ O PRINCIPAL</span>
+        <h3>Plano Básico (Essencial)</h3>
+        <ul>
+          <li><i>✅</i><span><b>100 obras-primas</b> para pintar pelos números</span></li>
+          <li><i>✅</i><span>História e curiosidades de cada quadro</span></li>
+          <li><i>✅</i><span>Pode imprimir quantas vezes quiser</span></li>
+          <li class="nao"><i>—</i><span>Sem os 7 bônus extras</span></li>
+          <li class="nao"><i>—</i><span>Sem os 4 extras VIP</span></li>
+        </ul>
+
+        <div class="dica-passaporte">
+          💡 Se quiser só o <b>Passaporte do Artista</b> (15 países e carimbos) no Básico, dá para marcar lá no checkout por <b>+ R$ 14,90</b>. No Completo abaixo, ele já vai grátis.
+        </div>
+
+        <div class="preco-bloco">
+          <div class="valor bas">R$ 37</div>
+          <div class="info">Pagamento único · Pix ou cartão</div>
+        </div>
+
+        <a class="btn btn-sec" data-clique="caixa" data-valor="37" href="https://checkout.wiven.com.br/checkout/cmwv8qdfj016g01q3aaqp9p1m?offer=LYN9LJV">
+          Escolher o Básico (R$ 37)
+        </a>
+      </div>
+
+      <!-- Plano Completo -->
+      <div class="plano completo">
+        <div class="selo-top">⭐ MAIS ESCOLHIDO · LEVA TUDO</div>
+        <h3>Museu Completo</h3>
+        <div class="sub-c">Só R$ 30 a mais que o Básico — e leva os 11 extras!</div>
+
+        <div class="box-capa">
+          <img src="img/pb/poster-a04-7bonus.jpg" alt="100 obras-primas + 7 bônus" loading="lazy">
+          <b>100 obras-primas para colorir</b>
+          <span>+ os 7 bônus extras já inclusos</span>
+        </div>
+
+        <div class="vip-box">
+          <div class="vip-tit">🎟️ + 4 EXTRAS VIP DO MUSEU</div>
+          <div class="vip-sub">Exclusivo de quem escolhe o Museu Completo</div>
+
+          <div class="vip-grade">
+            <div class="vip-item">
+              <img src="img/extras/junto.jpg?v=2512" alt="Pinte Junto" loading="lazy">
+              <div class="vc">
+                <b>Pinte Junto</b>
+                <p>Versão adulta das obras para você pintar junto</p>
+                <em><s>R$ 19,90</s> GRÁTIS</em>
+              </div>
+            </div>
+
+            <div class="vip-item">
+              <img src="img/extras/passaporte.jpg?v=2512" alt="Passaporte do Artista" loading="lazy">
+              <div class="vc">
+                <b>Passaporte do Artista</b>
+                <p>15 países, bandeiras, carimbos e mapa-múndi</p>
+                <em><s>R$ 14,90</s> GRÁTIS</em>
+              </div>
+            </div>
+
+            <div class="vip-item">
+              <img src="img/extras/presente.jpg?v=2512" alt="Presente personalizado" loading="lazy">
+              <div class="vc">
+                <b>Presente personalizado</b>
+                <p>Seu filho em 6 quadros famosos ou certificado com o nome</p>
+                <em><s>R$ 67</s> GRÁTIS</em>
+              </div>
+            </div>
+
+            <div class="vip-item">
+              <img src="img/extras/livro.jpg?v=2512" alt="Meu Livro do Museu" loading="lazy">
+              <div class="vc">
+                <b>Meu Livro do Museu</b>
+                <p>Junte as 100 pinturas num livro com o nome dele na capa</p>
+                <em><s>R$ 39,90</s> GRÁTIS</em>
+              </div>
+            </div>
+          </div>
+
+          <div class="conta-final">
+            <b>Conta transparente:</b> 100 obras (R$ 37) + 7 bônus (R$ 193) + 4 extras VIP (R$ 141,70) = <s>R$ 371,70</s>
+          </div>
+        </div>
+
+        <div class="preco-bloco">
+          <div class="de">De <s>R$ 371,70</s> por apenas</div>
+          <div class="valor">R$ 67</div>
+          <div class="info">Pagamento único · Pix ou cartão · Oferta acaba em <b class="conta-h" style="color:var(--vermelho)">--:--:--</b></div>
+        </div>
+
+        <a class="btn" data-clique="caixa67" data-valor="67" href="https://checkout.wiven.com.br/checkout/cmy28idnk027g01n2oxqvpugs?offer=YC2I6EX">
+          Quero o Museu Completo (R$ 67) 👉
+          <small>100 obras + 7 bônus + 4 extras VIP</small>
+        </a>
+
+        <p class="aviso-pdf">📩 Produto digital em PDF. Chega no e-mail logo após o pagamento. Nada vai pelo correio.</p>
+      </div>
+    </div>
+
+    <!-- Garantia simples -->
+    <div class="garantia-box">
+      <div class="esc">🛡️</div>
+      <div>
+        <h4>Teste por 7 dias sem medo</h4>
+        <p>Comprou e achou que não era para o seu filho? É só mandar um e-mail em até 7 dias que devolvemos 100% do seu dinheiro.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Perguntas frequentes -->
+  <section class="bg-creme faq">
+    <h2 class="titulo">Dúvidas rápidas</h2>
+
+    <details>
+      <summary>Como eu recebo o material?</summary>
+      <p>Assim que o pagamento é aprovado, chega um link no seu e-mail para baixar o PDF. Não vai nada pelo correio.</p>
+    </details>
+
+    <details>
+      <summary>Qual a diferença do Básico (R$ 37) pro Completo (R$ 67)?</summary>
+      <p>O Básico tem as 100 obras com as histórias. O Completo tem tudo do Básico + os 7 bônus extras (medalhas, boina, quebra-cabeça, exposição…) + os 4 extras VIP (Pinte Junto, Passaporte, Livro e Presente personalizado).</p>
+    </details>
+
+    <details>
+      <summary>Preciso imprimir tudo de uma vez?</summary>
+      <p>Não! Imprima só a página que for usar no dia. Se a criança errar ou rasgar a folha, é só imprimir outra igual.</p>
+    </details>
+
+    <details>
+      <summary>Para qual idade é?</summary>
+      <p>De 4 a 10 anos. Os pequenos (4 a 6) pintam pelos números com ajuda. Os maiores (7 a 10) pintam sozinhos e leem as curiosidades.</p>
+    </details>
+
+    <details>
+      <summary>Preciso pagar todo mês?</summary>
+      <p>Não. Você paga uma vez só e o PDF fica seu para sempre.</p>
+    </details>
+
+    <details>
+      <summary>Como funciona a garantia de 7 dias?</summary>
+      <p>Se não gostar por qualquer motivo, mande um e-mail em até 7 dias após a compra e devolvemos todo o valor pago.</p>
+    </details>
+
+    <details>
+      <summary>Sou professora. Posso usar com a minha turma?</summary>
+      <p>Pode! Imprima quantas cópias precisar para os seus alunos. Só não é permitido revender nem distribuir o arquivo na internet.</p>
+    </details>
+  </section>
+
+  <footer>
+    <p><b>Pequeno Museu</b> · Pequenos momentos para aprender, criar e se encantar.</p>
+    <p>Produto 100% digital em PDF. Nada é enviado pelo correio: você recebe o acesso por e-mail logo após o pagamento para imprimir em casa ou usar em celular, tablet ou computador.</p>
+    <p>Todas as obras são de domínio público no Brasil. Imagens dos quadros originais: acervos abertos de museus e Wikimedia Commons. Cenas de uso: imagens ilustrativas.</p>
+    <p>Pequeno Museu · <a href="/cdn-cgi/l/email-protection#116264617e6365743f61746064747f7e7c6462746451767c70787d3f727e7c"><span class="__cf_email__" data-cfemail="9eedebeef1eceafbb0eefbefebfbf0f1f3ebedfbebdef9f3fff7f2b0fdf1f3">[email&#160;protected]</span></a> · <a href="privacidade.html">Política de privacidade</a> · <a href="termos.html">Termos de uso</a></p>
+    <p>Este site não faz parte do Facebook nem da Meta Platforms, Inc. FACEBOOK é marca registrada da Meta Platforms, Inc.</p>
+  </footer>
+</div>
+
+<!-- Barra fixa inferior -->
+<div class="fixo some" id="barraFixa">
+  <div class="f-top">⏰ Oferta de hoje acaba em <b class="conta-h">--:--:--</b></div>
+  <a href="#a-oferta">VER OS PLANOS (R$ 37 E R$ 67)</a>
+</div>
+
+<!-- Modal Zoom -->
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Obra ampliada">
+  <div class="zc">
+    <div class="quadro"><img alt=""></div>
+    <div class="nome"></div>
+    <div class="arraste">👉 Arraste pro lado para ver a história da obra</div>
+    <button type="button" class="fechar">✕ Fechar</button>
+  </div>
+</div>
+
+<!-- Modal das 100 Obras com busca e filtros -->
+<div class="m100" id="modal100" role="dialog" aria-modal="true" aria-label="Todas as 100 obras-primas">
+  <div class="m100-caixa">
+    <div class="m100-topo">
+      <div class="m100-linha1">
+        <b>As 100 obras-primas</b>
+        <button type="button" class="m100-x" id="fecha100" aria-label="Fechar">✕</button>
+      </div>
+      <input type="search" class="m100-busca" id="busca100" placeholder="Procurar obra ou artista (ex: Van Gogh, gato, Brasil)...">
+      <div class="m100-filtros" id="filtros100">
+        <button type="button" data-f="todas" class="ativo">Todas (100)</button>
+        <button type="button" data-f="fam">Mais famosas</button>
+        <button type="button" data-f="br">Brasil</button>
+        <button type="button" data-f="vg">Van Gogh</button>
+        <button type="button" data-f="mn">Monet</button>
+        <button type="button" data-f="ani">Animais</button>
+      </div>
+    </div>
+    <div class="m100-corpo">
+      <div class="m100-qtd" id="qtd100">Mostrando 100 obras</div>
+      <div class="g3c" id="grade100"></div>
+    </div>
+    <div class="m100-pe">
+      <button type="button" class="btn" id="irOferta100">Quero as 100 obras-primas 👉</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Roleta (ativado ao clicar no Plano Básico de R$ 37) -->
+<div id="rl-veu"></div>
+<div id="roleta" role="dialog" aria-modal="true" aria-labelledby="rl-tit">
+  <button class="rl-x" type="button" aria-label="Fechar">×</button>
+  <div class="rl-giro">
+    <span class="rl-k">🎁 PRESENTE DO MUSEU</span>
+    <h2 id="rl-tit">Espere! Você ganhou 1 giro grátis</h2>
+    <p class="rl-sub">Antes de levar só o Básico, gire a roleta! Pode sair desconto no <span class="rl-dest">Museu Completo</span> com os 11 extras.</p>
+    <div class="rl-roda">
+      <span class="rl-seta"></span>
+      <canvas width="516" height="516" aria-hidden="true"></canvas>
+      <button class="rl-meio" type="button">GIRAR</button>
+    </div>
+    <button class="rl-btn rl-gira" type="button">🎨 Girar a roleta agora</button>
+  </div>
+  <div class="rl-premio">
+    <div class="rl-fogos">🎉🖼️🎉</div>
+    <span class="rl-k" style="background:var(--verde-esc)">VOCÊ GANHOU O MAIOR PRÊMIO!</span>
+    <h2>Museu Completo por R$ 47</h2>
+    <p class="rl-sub">São só <b>R$ 10 a mais</b> que o Básico, e você leva TUDO:</p>
+    <img class="rl-capa" src="img/pb/poster-a04-7bonus.jpg" alt="Museu Completo: 100 obras + 7 bônus" loading="lazy">
+    <ul class="rl-leva">
+      <li>✅ As 100 obras-primas + histórias</li>
+      <li>✅ Todos os 7 bônus extras</li>
+      <li>✅ Pinte Junto, Passaporte, Livro e Presente VIP</li>
+    </ul>
+    <div class="rl-preco"><s>De R$ 67</s> por <b>R$ 47</b> pagamento único</div>
+    <a class="rl-btn rl-ok" data-clique="roleta47" data-valor="47" href="https://checkout.wiven.com.br/checkout/cmy3ozcvcmefi01ojvd5ypbgo?offer=T77MF4V">Quero o Completo por R$ 47 🎁</a>
+    <div class="rl-mini">Pix ou cartão · PDF no e-mail na hora · garantia de 7 dias</div>
+    <a class="rl-nao" data-clique="roleta37" data-valor="37" href="https://checkout.wiven.com.br/checkout/cmwv8qdfj016g01q3aaqp9p1m?offer=LYN9LJV">Não, obrigado. Quero só o Básico de R$ 37</a>
+  </div>
+</div>
+
+<!-- Modal Downsell (Primeira Sala R$ 19,90) -->
+<div id="dw-veu"></div>
+<div id="dw-jan" role="dialog" aria-modal="true" aria-labelledby="dw-tit">
+  <button class="dw-x" type="button" aria-label="Fechar">×</button>
+  <span class="dw-k">ANTES DE VOCÊ IR</span>
+  <h2 id="dw-tit">Que tal começar menor?</h2>
+  <p class="dw-sub">Leve só as <b>25 obras mais famosas</b> (Noite Estrelada, Mona Lisa, Grande Onda…) para imprimir e testar com as crianças.</p>
+  <img class="dw-capa" src="/img/primeira-sala-capa.jpg" alt="Primeira Sala do Museu: 25 obras famosas" width="600" height="424" loading="lazy">
+  <div class="dw-preco">Pagamento único <b>R$ 19,90</b></div>
+  <a class="dw-btn" data-nome="downsell" data-clique="b6" data-valor="19" href="https://checkout.wiven.com.br/checkout/cmxe7zvqe04hz01oc353nto2l?offer=7KQY7RR">Quero as 25 obras por R$ 19,90</a>
+  <div class="dw-mini">Pix ou cartão · PDF no e-mail · garantia de 7 dias</div>
+  <button class="dw-nao" type="button">Não, obrigado</button>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+
+<script>
+/* Relógio (termina à meia-noite de Brasília) */
+function fimHoje(){
+  var b = new Date(Date.now() - 3 * 3600000);
+  return Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate() + 1) + 3 * 3600000;
+}
+function tickH(){
+  var s = Math.max(0, Math.floor((fimHoje() - Date.now()) / 1000));
+  var p = function(n){ return String(n).padStart(2, '0'); };
+  var txt = p(Math.floor(s / 3600)) + ':' + p(Math.floor(s % 3600 / 60)) + ':' + p(s % 60);
+  document.querySelectorAll('.conta-h').forEach(function(e){ e.textContent = txt; });
+}
+tickH(); setInterval(tickH, 1000);
+
+/* Duplicar esteira para loop contínuo */
+document.querySelectorAll('.esteira .trilho').forEach(function(t){ t.innerHTML += t.innerHTML; });
+
+/* Carrossel com setas */
+document.querySelectorAll('[data-carro]').forEach(function(c){
+  var v = c.querySelector('.vagao');
+  var passo = function(){ return v.querySelector('.card').getBoundingClientRect().width + 12; };
+  c.querySelector('.esq').onclick = function(){ v.scrollBy({ left: -passo(), behavior: 'smooth' }); };
+  c.querySelector('.dir').onclick = function(){ v.scrollBy({ left: passo(), behavior: 'smooth' }); };
+});
+
+/* Barra fixa aparece só no meio da página (esconde no topo e na oferta) */
+(function(){
+  var fixo = document.getElementById('barraFixa');
+  var heroi = document.querySelector('.heroi');
+  var oferta = document.getElementById('a-oferta');
+  function atualiza(){
+    if(!fixo || !heroi || !oferta) return;
+    var vh = window.innerHeight;
+    var saiuHeroi = heroi.getBoundingClientRect().bottom < 80;
+    var r = oferta.getBoundingClientRect();
+    var naOferta = r.top < vh * 0.75 && r.bottom > vh * 0.15;
+    fixo.classList.toggle('some', !saiuHeroi || naOferta);
+  }
+  addEventListener('scroll', atualiza, { passive: true });
+  addEventListener('resize', atualiza);
+  atualiza();
+})();
+
+/* Modal Zoom das obras */
+(function(){
+  var z = document.getElementById('zoom'), zi = z.querySelector('img'), zn = z.querySelector('.nome'),
+      zb = z.querySelector('.fechar'), zq = z.querySelector('.quadro'), za = z.querySelector('.arraste');
+  var atual = null;
+  function abrir(img){
+    atual = img;
+    var g = img.getAttribute('data-grande');
+    zi.src = img.currentSrc || img.src;
+    zi.classList.toggle('larga', !!g);
+    za.style.display = g ? '' : 'none';
+    if(g){
+      var pre = new Image();
+      pre.onload = function(){ if(atual === img) zi.src = g; };
+      pre.src = g;
+    }
+    zi.alt = img.alt || 'Obra';
+    zn.textContent = img.alt || '';
+    z.classList.add('on');
+    document.documentElement.classList.add('modal-on');
+    zq.scrollLeft = 0;
+    zb.focus({ preventScroll: true });
+  }
+  function fechar(){
+    atual = null;
+    z.classList.remove('on');
+    if(!document.getElementById('modal100').classList.contains('on')){
+      document.documentElement.classList.remove('modal-on');
+    }
+  }
+  document.querySelectorAll('.esteira .trilho, .pares').forEach(function(box){
+    box.addEventListener('click', function(e){
+      var img = e.target.closest && e.target.closest('img');
+      if(img) abrir(img);
+    });
+  });
+  zb.addEventListener('click', fechar);
+  z.addEventListener('click', function(e){ if(e.target === z || e.target.classList.contains('zc')) fechar(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && z.classList.contains('on')) fechar(); });
+})();
+
+/* Catálogo das 100 obras (com busca e filtros) */
+(function(){
+  var OBRAS = [
+    ['01-noite-estrelada','A Noite Estrelada','Vincent van Gogh','fam vg'],
+    ['02-mona-lisa','Mona Lisa','Leonardo da Vinci','fam'],
+    ['03-grande-onda','A Grande Onda de Kanagawa','Katsushika Hokusai','fam'],
+    ['04-girassois','Os Girassóis','Vincent van Gogh','fam vg'],
+    ['05-ponte-japonesa','A Ponte Japonesa','Claude Monet','fam mn'],
+    ['06-caipira-picando-fumo','Caipira Picando Fumo','Almeida Júnior','br'],
+    ['07-frutas-do-brasil','Abacaxi, Melancias e Outras Frutas','Albert Eckhout','br'],
+    ['08-paisagem-de-pernambuco','Paisagem em Pernambuco com Casa-Grande','Frans Post','br'],
+    ['09-independencia-ou-morte','Independência ou Morte!','Pedro Américo','fam br'],
+    ['10-floresta-virgem','Floresta Virgem perto de Mangaratiba','Johann Moritz Rugendas','br'],
+    ['11-o-violeiro','O Violeiro','Almeida Júnior','br'],
+    ['12-leitura','Leitura','Almeida Júnior','br'],
+    ['13-amolacao-interrompida','Amolação Interrompida','Almeida Júnior','br'],
+    ['14-primeira-missa','Primeira Missa no Brasil','Victor Meirelles','br'],
+    ['15-desembarque-de-cabral','Desembarque de Cabral em Porto Seguro','Oscar Pereira da Silva','br'],
+    ['16-inundacao-da-varzea-do-carmo','Inundação da Várzea do Carmo','Benedito Calixto','br'],
+    ['17-marinha-com-barco','Marinha com Barco','Giovanni Battista Castagneto','br'],
+    ['18-natureza-morta-pedro-alexandrino','Natureza-Morta','Pedro Alexandrino','br'],
+    ['19-frutas-estevao-silva','Natureza-Morta com Frutas','Estêvão Silva','br'],
+    ['20-baia-de-guanabara','Vista da Baía de Guanabara','Nicolau Facchinetti','br'],
+    ['21-paisagem-com-tamandua','Paisagem com Tamanduá','Frans Post','br ani'],
+    ['22-aboboras-eckhout','Natureza-Morta com Abóboras','Albert Eckhout','br'],
+    ['23-metamorfose-merian','Metamorfose de uma Borboleta','Maria Sibylla Merian','br ani'],
+    ['24-ventania','Ventania','Antônio Parreiras','br'],
+    ['25-rio-rugendas','Vista do Rio de Janeiro','Johann Moritz Rugendas','br'],
+    ['26-ceifa-weingartner','Ceifa','Pedro Weingärtner','br'],
+    ['27-paisagem-batista-da-costa','Paisagem da Serra','Batista da Costa','br'],
+    ['28-moca-com-brinco-de-perola','Moça com Brinco de Pérola','Johannes Vermeer','fam'],
+    ['29-a-leiteira','A Leiteira','Johannes Vermeer','fam'],
+    ['30-dama-com-arminho','Dama com Arminho','Leonardo da Vinci','ani'],
+    ['31-lebre-jovem','Lebre Jovem','Albrecht Dürer','ani'],
+    ['32-rinoceronte','O Rinoceronte','Albrecht Dürer','ani'],
+    ['33-jogos-infantis','Jogos Infantis','Pieter Bruegel, o Velho',''],
+    ['34-cacadores-na-neve','Caçadores na Neve','Pieter Bruegel, o Velho',''],
+    ['35-torre-de-babel','A Torre de Babel','Pieter Bruegel, o Velho',''],
+    ['36-verao-arcimboldo','Verão','Giuseppe Arcimboldo',''],
+    ['37-as-meninas','As Meninas','Diego Velázquez','fam'],
+    ['38-casal-arnolfini','O Casal Arnolfini','Jan van Eyck',''],
+    ['39-anjinhos-rafael','Os Anjinhos da Madona Sistina','Rafael','fam'],
+    ['40-fuji-vermelho','Fuji Vermelho','Katsushika Hokusai',''],
+    ['41-chuva-na-ponte','Chuva Súbita na Ponte Ōhashi','Utagawa Hiroshige',''],
+    ['42-galo-jakuchu','Galo e Galinha','Itō Jakuchū','ani'],
+    ['43-flamingo-audubon','Flamingo','John James Audubon','ani'],
+    ['44-o-temerario','O Temerário','William Turner',''],
+    ['45-carroca-de-feno','A Carroça de Feno','John Constable',''],
+    ['46-respigadeiras','As Respigadeiras','Jean-François Millet',''],
+    ['47-o-angelus','O Ângelus','Jean-François Millet',''],
+    ['48-quarto-em-arles','O Quarto em Arles','Vincent van Gogh','fam vg'],
+    ['49-terraco-do-cafe','Terraço do Café à Noite','Vincent van Gogh','vg'],
+    ['50-amendoeira-em-flor','Amendoeira em Flor','Vincent van Gogh','vg'],
+    ['51-iris','Íris','Vincent van Gogh','vg'],
+    ['52-barcos-saintes-maries','Barcos de Pesca na Praia','Vincent van Gogh','vg'],
+    ['53-noite-estrelada-rodano','Noite Estrelada sobre o Ródano','Vincent van Gogh','vg'],
+    ['54-grande-jatte','Tarde de Domingo na Ilha de Grande Jatte','Georges Seurat','fam'],
+    ['55-macas-cezanne','Natureza-Morta com Maçãs','Paul Cézanne',''],
+    ['56-surpreendido','Surpreendido!','Henri Rousseau','ani'],
+    ['57-cigana-adormecida','A Cigana Adormecida','Henri Rousseau','ani'],
+    ['58-cavalo-azul','Cavalo Azul','Franz Marc','ani'],
+    ['59-raposas','Raposas','Franz Marc','ani'],
+    ['60-grandes-cavalos-azuis','Os Grandes Cavalos Azuis','Franz Marc','ani'],
+    ['61-vaca-amarela','A Vaca Amarela','Franz Marc','fam ani'],
+    ['62-aula-de-danca','A Aula de Dança','Edgar Degas',''],
+    ['63-bailarinas-azuis','Bailarinas Azuis','Edgar Degas',''],
+    ['64-arvore-da-vida','A Árvore da Vida','Gustav Klimt',''],
+    ['65-o-beijo','O Beijo','Gustav Klimt','fam'],
+    ['66-meninas-ao-piano','Duas Meninas ao Piano','Pierre-Auguste Renoir',''],
+    ['67-moulin-de-la-galette','Baile no Moulin de la Galette','Pierre-Auguste Renoir',''],
+    ['68-aguas-vivas-haeckel','Águas-Vivas','Ernst Haeckel','ani'],
+    ['69-passeio-beira-mar','Passeio à Beira-Mar','Joaquín Sorolla',''],
+    ['70-impressao-sol-nascente','Impressão, Sol Nascente','Claude Monet','fam mn'],
+    ['71-ninfeias','Ninfeias','Claude Monet','mn'],
+    ['72-mulher-com-sombrinha','Mulher com Sombrinha','Claude Monet','mn'],
+    ['73-papoulas','Papoulas','Claude Monet','mn'],
+    ['74-parlamento-de-londres','O Parlamento de Londres','Claude Monet','mn'],
+    ['75-banho-da-crianca','O Banho da Criança','Mary Cassatt',''],
+    ['76-senecio','Senecio','Paul Klee',''],
+    ['77-castelo-e-sol','Castelo e Sol','Paul Klee',''],
+    ['78-gotico-americano','Gótico Americano','Grant Wood',''],
+    ['79-quadrados-com-circulos','Quadrados com Círculos','Wassily Kandinsky',''],
+    ['80-composicao-viii','Composição VIII','Wassily Kandinsky',''],
+    ['81-mondrian-composicao','Composição com Vermelho, Amarelo e Azul','Piet Mondrian','fam'],
+    ['82-broadway-boogie-woogie','Broadway Boogie Woogie','Piet Mondrian',''],
+    ['83-o-grito','O Grito','Edvard Munch','fam'],
+    ['84-peixinhos-vermelhos','Peixinhos Vermelhos','Henri Matisse','ani'],
+    ['85-jardim-com-girassois','Jardim com Girassóis','Gustav Klimt',''],
+    ['86-estala-o-chicote','Estala o Chicote','Winslow Homer',''],
+    ['87-cravo-lirio-rosa','Cravo, Lírio, Lírio, Rosa','John Singer Sargent',''],
+    ['88-paris-dia-chuvoso','Rua de Paris, Dia Chuvoso','Gustave Caillebotte',''],
+    ['89-o-berco','O Berço','Berthe Morisot',''],
+    ['90-boulevard-montmartre','Boulevard Montmartre à Noite','Camille Pissarro',''],
+    ['91-ladrao-de-morangos','O Ladrão de Morangos','William Morris','ani'],
+    ['92-formas-circulares','Formas Circulares','Robert Delaunay',''],
+    ['93-jogadores-de-cartas','Os Jogadores de Cartas','Paul Cézanne',''],
+    ['94-anunciacao','Anunciação','Fra Angelico',''],
+    ['95-vertumno','Vertumno','Giuseppe Arcimboldo',''],
+    ['96-garca-koson','Garça na Neve','Ohara Koson','ani'],
+    ['97-montes-de-feno','Montes de Feno, Fim do Verão','Claude Monet','mn'],
+    ['98-autorretrato-chapeu-palha','Autorretrato com Chapéu de Palha','Vincent van Gogh','vg'],
+    ['99-ameixeiras-kameido','Jardim de Ameixeiras em Kameido','Utagawa Hiroshige',''],
+    ['100-jardim-em-giverny','O Jardim do Artista em Giverny','Claude Monet','mn']
+  ];
+
+  var modal = document.getElementById('modal100'), grade = document.getElementById('grade100'),
+      busca = document.getElementById('busca100'), qtd = document.getElementById('qtd100'),
+      filtros = document.getElementById('filtros100'), catAtiva = 'todas';
+
+  function norm(t){ return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function desenha(){
+    var q = norm(busca.value.trim());
+    var lista = OBRAS.filter(function(o){
+      var okCat = catAtiva === 'todas' || o[3].split(' ').indexOf(catAtiva) >= 0;
+      var okTxt = !q || norm(o[1] + ' ' + o[2]).indexOf(q) >= 0;
+      return okCat && okTxt;
+    });
+    qtd.textContent = lista.length === 1 ? 'Mostrando 1 obra' : 'Mostrando ' + lista.length + ' obras';
+    grade.innerHTML = lista.map(function(o){
+      return '<figure><img src="img/pb/d/' + o[0] + '.jpg" alt="' + o[1] + ', ' + o[2] + '" loading="lazy"><figcaption>' + o[1] + '<small>' + o[2] + '</small></figcaption></figure>';
+    }).join('');
+  }
+  function abre(){
+    if(!grade.innerHTML) desenha();
+    modal.classList.add('on');
+    document.documentElement.classList.add('modal-on');
+    if(window.__pmManda) window.__pmManda('ver100');
+  }
+  function fecha(){
+    modal.classList.remove('on');
+    if(!document.getElementById('zoom').classList.contains('on')){
+      document.documentElement.classList.remove('modal-on');
+    }
+  }
+  document.querySelectorAll('.js-abre100').forEach(function(b){ b.addEventListener('click', abre); });
+  document.getElementById('fecha100').addEventListener('click', fecha);
+  modal.addEventListener('click', function(e){ if(e.target === modal) fecha(); });
+  document.getElementById('irOferta100').addEventListener('click', function(){
+    fecha();
+    document.getElementById('a-oferta').scrollIntoView({ behavior: 'smooth' });
+  });
+  busca.addEventListener('input', desenha);
+  filtros.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    catAtiva = b.getAttribute('data-f');
+    filtros.querySelectorAll('button').forEach(function(x){ x.classList.toggle('ativo', x === b); });
+    desenha();
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && modal.classList.contains('on')) fecha(); });
+})();
+
+/* Vídeo da Anna (autoplay mudo na tela + toque para ouvir) */
+(function(){
+  var c = document.getElementById('v-anna'); if(!c) return;
+  var v = c.querySelector('video'), b = c.querySelector('button'), som = false, parou = false, cn = navigator.connection;
+  function rotulo(){ b.style.display = ''; b.textContent = !som ? '🔊 Toque para ouvir' : '▶ Continuar'; if(som && !v.paused) b.style.display = 'none'; }
+  function toca(){ if(!v.src) v.src = v.getAttribute('data-src'); var p = v.play(); if(p && p.catch) p.catch(function(){}); }
+  v.style.opacity = 0; v.muted = true;
+  v.addEventListener('playing', function(){ v.style.opacity = 1; rotulo(); });
+  v.addEventListener('pause', rotulo);
+  v.addEventListener('ended', function(){ som = false; v.muted = true; parou = true; b.style.display = ''; b.textContent = '🔊 Ver de novo'; });
+  c.addEventListener('click', function(){
+    if(!som){ som = true; parou = false; v.muted = false; if(v.src) try{ v.currentTime = 0; }catch(x){} toca(); rotulo(); }
+    else if(v.paused){ parou = false; toca(); }
+    else { parou = true; v.pause(); }
+  });
+  if(!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(l){
+    var na = l[l.length - 1].intersectionRatio >= 0.4;
+    if(na){ if(!parou && !(cn && cn.saveData && !som)) toca(); }
+    else if(!v.paused) v.pause();
+  }, { threshold: [0, 0.4] }).observe(c);
+})();
+
+/* Salva e repassa UTMs para todos os checkouts Wiven */
+(function(){try{
+  var q = new URLSearchParams(location.search),
+      k = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','src','sck'], g = {};
+  try{ g = JSON.parse(localStorage.getItem('pm_utm') || '{}'); }catch(e){}
+  k.forEach(function(n){ if(q.get(n)) g[n] = q.get(n); });
+  try{ localStorage.setItem('pm_utm', JSON.stringify(g)); }catch(e){}
+  document.querySelectorAll('a[href*="checkout.wiven.com.br"]').forEach(function(a){
+    var u = new URL(a.href);
+    Object.keys(g).forEach(function(n){ if(!u.searchParams.get(n)) u.searchParams.set(n, g[n]); });
+    a.href = u.toString();
+  });
+}catch(e){}})();
+
+/* Eventos do Pixel da Meta */
+(function(){
+  var vc = false;
+  function v(){ if(!vc && window.fbq){ vc = true; fbq('track','ViewContent',{content_name:'Pequeno Museu',value:37,currency:'BRL'}); } }
+  setTimeout(v, 8000);
+  addEventListener('scroll', function(){ if(scrollY > innerHeight * 1.5) v(); }, { passive: true });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href*="checkout.wiven.com.br"]');
+    if(a && window.fbq) fbq('trackCustom','CliqueComprar',{value:+(a.getAttribute('data-valor') || 37),currency:'BRL'});
+  }, true);
+})();
+
+/* Funil interno (/ev) + sck */
+(function(){try{
+  var ss = {}; try{ ss = sessionStorage; }catch(e){}
+  var q = new URLSearchParams(location.search);
+  if(q.get('teste') === '1') try{ ss.pm_teste = '1'; }catch(e){}
+  var teste = false; try{ teste = ss.pm_teste === '1'; }catch(e){}
+  var sid; try{ sid = ss.pm_sid; }catch(e){}
+  if(!sid || !/^[a-z0-9]{8,24}$/.test(sid)){
+    sid = (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)).slice(0, 20);
+    try{ ss.pm_sid = sid; }catch(e){}
+  }
+  var vol = 0; try{ vol = localStorage.getItem('pm_vid') ? 1 : 0; if(!vol) localStorage.setItem('pm_vid', sid); }catch(e){}
+  var g = {}; try{ g = JSON.parse(localStorage.getItem('pm_utm') || '{}'); }catch(e){}
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(n){ if(q.get(n)) g[n] = q.get(n); });
+  var base = { sid:sid, us:g.utm_source, um:g.utm_medium, uc:g.utm_content, ut:g.utm_term, ucamp:g.utm_campaign, fb:g.fbclid?1:0, vol:vol, wd:navigator.webdriver?1:0 };
+  var feito = {}; window.__funillog = [];
+  function manda(e, det){
+    if(feito[e]) return; feito[e] = 1;
+    var o = {}; for(var k in base) if(base[k] != null) o[k] = base[k];
+    o.e = e; if(det) o.det = det;
+    window.__funillog.push(e + (det ? '(' + det + ')' : ''));
+    if(teste){ try{ console.log('[funil teste]', e, det || ''); }catch(x){} return; }
+    var b = JSON.stringify(o);
+    try{ if(navigator.sendBeacon && navigator.sendBeacon('/ev', new Blob([b], { type:'text/plain' }))) return; }catch(x){}
+    try{ fetch('/ev', { method:'POST', body:b, keepalive:true }); }catch(x){}
+  }
+  window.__pmManda = manda;
+  manda('abriu');
+  setTimeout(function(){ manda('ficou8s'); }, 8000);
+  var alvoOferta = document.getElementById('oferta');
+  function rolagem(){
+    if(alvoOferta && alvoOferta.getBoundingClientRect().top < innerHeight * 0.65) manda('viu_oferta');
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if(h <= 0) return;
+    var p = scrollY / h;
+    if(p >= 0.5) manda('rolou50');
+    if(p >= 0.9) manda('rolou90');
+  }
+  addEventListener('scroll', rolagem, { passive: true }); rolagem();
+  document.querySelectorAll('a[href*="checkout.wiven.com.br"]').forEach(function(a, i){
+    try{ var u = new URL(a.href); u.searchParams.set('sck', sid); a.href = u.toString(); }catch(x){}
+    a.addEventListener('click', function(){ manda('clicou', a.getAttribute('data-clique') || ('b' + i)); }, true);
+  });
+}catch(e){}})();
+
+/* Roleta (desconto R$ 47 ao clicar no Básico R$ 37) */
+(function(){try{
+  var jan = document.getElementById('roleta'), veu = document.getElementById('rl-veu'); if(!jan) return;
+  var cv = jan.querySelector('canvas'), cx = cv.getContext('2d');
+  var ss = {}, ls = {}; try{ ss = sessionStorage; }catch(e){} try{ ls = localStorage; }catch(e){}
+  var F = [
+    ['R$ 47 NO','COMPLETO','#f6c431','#1b2e6b'],
+    ['5%','OFF','#1b2e6b','#fff'],
+    ['BÔNUS','SURPRESA','#d93b35','#fff'],
+    ['QUASE!','','#fdf6e7','#1b2e6b'],
+    ['10%','OFF','#1c9c46','#fff'],
+    ['GIRE DE','NOVO','#3f57a6','#fff']
+  ];
+  var n = F.length, a = 2 * Math.PI / n, R = 258;
+  function desenha(){
+    cx.clearRect(0, 0, 516, 516); cx.save(); cx.translate(R, R);
+    F.forEach(function(f, i){
+      cx.beginPath(); cx.moveTo(0, 0); cx.arc(0, 0, R - 2, i * a, (i + 1) * a); cx.closePath();
+      cx.fillStyle = f[2]; cx.fill(); cx.lineWidth = 4; cx.strokeStyle = '#fff'; cx.stroke();
+      cx.save(); cx.rotate(i * a + a / 2); cx.fillStyle = f[3]; cx.textAlign = 'right'; cx.textBaseline = 'middle';
+      cx.font = "800 25px Nunito,'Baloo 2',sans-serif";
+      cx.fillText(f[0], R - 22, f[1] ? -14 : 0); if(f[1]) cx.fillText(f[1], R - 22, 14);
+      cx.restore();
+    });
+    cx.restore();
+  }
+  desenha(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(desenha);
+  function ev(det){
+    var s = ss.pm_sid; if(!s) return;
+    if(ss.pm_teste === '1'){ try{ console.log('[roleta teste]', det); }catch(x){} return; }
+    var g = {}; try{ g = JSON.parse(ls.pm_utm || '{}') || {}; }catch(x){}
+    var b = JSON.stringify({ sid:s, e:'roleta', det:det, us:g.utm_source, um:g.utm_medium, uc:g.utm_content, ut:g.utm_term, ucamp:g.utm_campaign, fb:g.fbclid?1:0 });
+    try{ if(navigator.sendBeacon && navigator.sendBeacon('/ev', new Blob([b], { type:'text/plain' }))) return; }catch(x){}
+    try{ fetch('/ev', { method:'POST', body:b, keepalive:true }); }catch(x){}
+  }
+  var rodou = false;
+  function abre(){
+    if(ss.rl_ganhou === '1') jan.classList.add('ganhou');
+    jan.classList.add('on'); veu.classList.add('on'); document.body.style.overflow = 'hidden';
+    ev(ss.rl_ganhou === '1' ? 'reabriu' : 'abriu');
+    try{ window.fbq && fbq('trackCustom','AbriuRoleta'); }catch(x){}
+  }
+  function fecha(){ jan.classList.remove('on'); veu.classList.remove('on'); document.body.style.overflow = ''; }
+  function gira(){
+    if(rodou) return; rodou = true;
+    jan.querySelectorAll('.rl-gira,.rl-meio').forEach(function(b){ b.disabled = true; });
+    var fim = Math.PI * 12 + (Math.PI * 1.5 - a / 2), t0 = null, dur = 3800;
+    function passo(ts){
+      if(t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+      cv.style.transform = 'rotate(' + (fim * e) + 'rad)';
+      if(p < 1) requestAnimationFrame(passo);
+      else setTimeout(function(){
+        try{ ss.rl_ganhou = '1'; }catch(x){}
+        jan.classList.add('ganhou'); jan.scrollTop = 0; ev('ganhou');
+        try{ window.fbq && fbq('trackCustom','GanhouRoleta'); }catch(x){}
+      }, 600);
+    }
+    requestAnimationFrame(passo); ev('girou');
+  }
+  jan.querySelector('.rl-gira').addEventListener('click', gira);
+  jan.querySelector('.rl-meio').addEventListener('click', gira);
+  jan.querySelector('.rl-x').addEventListener('click', fecha);
+  veu.addEventListener('click', fecha);
+  window.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#oferta .plano.basico a.btn');
+    if(!b) return;
+    e.preventDefault(); e.stopImmediatePropagation(); abre();
+  }, true);
+}catch(e){}})();
+
+/* Downsell (Primeira Sala R$ 19,90 ao voltar do checkout) */
+(function(){try{
+  if(!/^\/(index\.html|professor(\.html|\/)?|zap(\/|\/index\.html)?)?$/.test(location.pathname)) return;
+  var ss = {}, ls = {}; try{ ss = sessionStorage; }catch(e){} try{ ls = localStorage; }catch(e){}
+  var q = new URLSearchParams(location.search);
+  var forca = q.get('down') === '1'; if(forca) try{ ss.dw_forca = '1'; }catch(e){}
+  forca = forca || ss.dw_forca === '1';
+  function sid(){ return ss.pm_sid || ''; }
+  function teste(){ return ss.pm_teste === '1'; }
+  function utm(){ var g = {}; try{ g = JSON.parse(ls.pm_utm || '{}') || {}; }catch(x){} return g; }
+  function ev(e){
+    var s = sid(); if(!s) return;
+    window.__funillog = window.__funillog || []; window.__funillog.push(e);
+    if(teste()){ try{ console.log('[downsell teste]', e); }catch(x){} return; }
+    var g = utm();
+    var b = JSON.stringify({ sid:s, e:e, us:g.utm_source, um:g.utm_medium, uc:g.utm_content, ut:g.utm_term, ucamp:g.utm_campaign, fb:g.fbclid?1:0, wd:navigator.webdriver?1:0 });
+    try{ if(navigator.sendBeacon && navigator.sendBeacon('/ev', new Blob([b], { type:'text/plain' }))) return; }catch(x){}
+    try{ fetch('/ev', { method:'POST', body:b, keepalive:true }); }catch(x){}
+  }
+  function enfeita(){
+    var a = document.querySelector('#dw-jan .dw-btn');
+    try{
+      var u = new URL(a.href), g = utm();
+      Object.keys(g).forEach(function(n){ if(n !== 'sck' && g[n] && !u.searchParams.get(n)) u.searchParams.set(n, g[n]); });
+      if(sid()) u.searchParams.set('sck', sid());
+      a.href = u.toString();
+    }catch(x){}
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href*="checkout.wiven.com.br"]');
+    if(a && a.getAttribute('data-nome') !== 'downsell') try{ ss.dw_foi = String(Date.now()); }catch(x){}
+  }, true);
+  var rodando = false;
+  function voltou(){
+    if(rodando) return;
+    var foi = +(ss.dw_foi || 0); if(!foi) return;
+    if(!forca && (ls.dw_visto || ss.dw_visto)) return;
+    var s = sid(); if(!s) return; rodando = true;
+    var espera = Math.max(1000, 6000 - (Date.now() - foi));
+    setTimeout(function(){
+      fetch('/saida?sck=' + encodeURIComponent(s), { cache:'no-store' })
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          rodando = false;
+          if(!d || !d.mostrar){ try{ ss.dw_foi = ''; }catch(x){} return; }
+          try{ ls.dw_visto = '1'; ss.dw_visto = '1'; ss.dw_foi = ''; }catch(x){}
+          var n = 0; for(var i = 0; i < s.length; i++) n = (n * 31 + s.charCodeAt(i)) % 1000003;
+          if(!forca && n % 2 === 1){ ev('dw_controle'); return; }
+          enfeita(); abre(); ev('dw_viu');
+        })
+        .catch(function(){ rodando = false; });
+    }, espera);
+  }
+  function abre(){ document.getElementById('dw-veu').style.display = 'block'; document.getElementById('dw-jan').style.display = 'block'; }
+  function fecha(){ document.getElementById('dw-veu').style.display = 'none'; document.getElementById('dw-jan').style.display = 'none'; ev('dw_fechou'); }
+  document.querySelector('#dw-jan .dw-x').addEventListener('click', fecha);
+  document.querySelector('#dw-jan .dw-nao').addEventListener('click', fecha);
+  document.getElementById('dw-veu').addEventListener('click', fecha);
+  document.querySelector('#dw-jan .dw-btn').addEventListener('click', function(){ enfeita(); ev('dw_clicou'); });
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') voltou(); });
+  addEventListener('pageshow', voltou);
+  voltou();
+}catch(e){}})();
+
+/* Bloqueio básico de cópia/arraste em imagens e vídeos */
+['contextmenu','dragstart'].forEach(function(n){
+  document.addEventListener(n, function(e){
+    var t = e.target;
+    if(t && t.closest && t.closest('img,video,.v-anna,#modal100,.zoom')) e.preventDefault();
+  }, true);
+});
+</script>
+
+<!-- Microsoft Clarity -->
+<script>
+(function(){
+  function iniciar(){
+    setTimeout(function(){
+      (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window,document,"clarity","script","zkyl2ejssa");
+      try{
+        var p = new URLSearchParams(location.search);
+        ["utm_content","utm_campaign","utm_source","utm_medium"].forEach(function(k){
+          var v = p.get(k); if(v) window.clarity("set", k, v.slice(0, 200));
+        });
+      }catch(e){}
+    }, 3000);
+  }
+  if(document.readyState === "complete") iniciar(); else window.addEventListener("load", iniciar);
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"fc4b7945084546f3a45b450cf4a3065a","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
